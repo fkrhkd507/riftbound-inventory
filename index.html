@@ -241,7 +241,7 @@
   .row:last-child{border-radius:0 0 var(--radius) var(--radius)}
   .thead{
     display:none;
-    grid-template-columns:56px minmax(0,1fr) 236px 96px 104px minmax(0,150px) 84px;
+    grid-template-columns:56px minmax(0,1fr) 236px 126px 104px minmax(0,140px) 88px;
     gap:10px;align-items:center;
     padding:10px 14px;
     font-size:11.5px;color:var(--dim);letter-spacing:.3px;
@@ -253,7 +253,7 @@
 
   .row{
     display:grid;
-    grid-template-columns:56px minmax(0,1fr) 236px 96px 104px minmax(0,150px) 84px;
+    grid-template-columns:56px minmax(0,1fr) 236px 126px 104px minmax(0,140px) 88px;
     gap:10px;align-items:center;
     padding:10px 14px;
     border-bottom:1px solid var(--line-soft);
@@ -323,7 +323,11 @@
   .stepper.is-zero .num{color:var(--dim);font-weight:600}
   .stepper.foil .lbl{color:#d9b46a}
 
-  .c-price{position:relative;display:flex;align-items:center}
+  .c-prices{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .price-row{display:flex;align-items:center;gap:5px;min-width:0}
+  .price-row .lbl{font-size:10.5px;font-weight:700;color:var(--dim);width:26px;flex:none;letter-spacing:.2px}
+  .price-row.foil .lbl{color:#d9b46a}
+  .c-price{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0}
   .c-price .cur{position:absolute;left:9px;font-size:12px;color:var(--dim);pointer-events:none}
   .price{
     width:100%;height:36px;border-radius:9px;
@@ -601,7 +605,8 @@
     .stepper .lbl{grid-column:1/-1;width:auto;font-size:11px;margin-bottom:-2px}
     .step{width:46px;height:46px;border-radius:12px;font-size:21px}
     .stepper .num{width:100%;height:46px;border-radius:11px;font-size:15px}
-    .c-price{grid-area:price}
+    .c-prices{grid-area:price;gap:8px}
+    .price-row .lbl{font-size:11px}
     .price{height:46px;border-radius:11px;font-size:15px;background:var(--bg-soft);border-color:var(--line-soft)}
     .c-status{grid-area:status}
     .status{height:46px;border-radius:11px;font-size:13px}
@@ -690,7 +695,7 @@
       <div class="stat accent">
         <span class="k">예상 총액 (USD)</span>
         <strong id="sValue">$0.00</strong>
-        <span class="sub">일반 + Foil × 단가</span>
+        <span class="sub" id="sValueSub">일반 + Foil × 각 단가</span>
       </div>
       <div class="stat net">
         <span class="k">순수익 (수수료 14% 제외)</span>
@@ -771,7 +776,7 @@
       <div>#</div>
       <div>카드</div>
       <div>재고 (일반 / Foil)</div>
-      <div>단가 USD</div>
+      <div>단가 USD (일반 / Foil)</div>
       <div>등록 상태</div>
       <div>메모</div>
       <div class="ta-r">금액</div>
@@ -781,7 +786,8 @@
 
   <footer class="foot">
     <b>저장</b> — 입력한 내용은 이 브라우저(localStorage)에 자동 저장됩니다. 상단 <b>☁️ 동기화 배지</b>를 눌러 키를 넣으면 같은 재고가 서버(Supabase)에도 저장되어 다른 기기에서도 이어서 씁니다. 기기를 바꾸거나 브라우저 데이터를 지울 때를 대비해 <b>JSON 백업</b>도 가끔 받아 두세요.
-    <br><b>금액</b> — (일반 보유 + Foil 보유) × 단가로 계산하고, 순수익은 이베이 수수료 약 14%를 뺀 값입니다. 실제 정산은 카테고리·셀러 등급에 따라 조금 다릅니다.
+    <br><b>금액</b> — 일반 보유 × 일반 단가 + Foil 보유 × 포일 단가로 계산하고, 순수익은 이베이 수수료 약 14%를 뺀 값입니다. 실제 정산은 카테고리·셀러 등급에 따라 조금 다릅니다.
+    <br><b>단가 칸</b> — Common·Uncommon은 <b>일반 단가</b>와 <b>포일 단가</b>를 따로 넣습니다. 포일 단가를 비워 두면 일반 단가로 계산합니다.
     <br><b>수량 칸</b> — Rare·Epic·Showcase·Overnumber는 부스터 팩에서 Foil로만 나오므로 <b>Foil 수량 칸 하나만</b> 표시합니다. 예전에 일반 수량으로 넣어 둔 값은 페이지를 열 때 Foil 수량으로 합산됩니다.
     <br><b>카드 데이터</b> — Riftbound: Origins(OGN) 298장 + 대체 아트 30장 + 오버넘버 12장. 카드명·번호는 <a href="https://decks.kr/cards/set/ogn" target="_blank" rel="noopener">decks.kr</a> 한글판 표기, 희귀도는 <a href="https://riftwatch.gg/sets/ogn/" target="_blank" rel="noopener">Riftwatch</a>·CardOwners 대조. 2026-11-17 기준.
     <br><b>카메라 스캔</b> — 상단 ‘📷 카메라 스캔’에서 카드 하단 번호(예: 039/298 · OGN-039)를 박스 안에 맞추면 번호를 읽어 수량을 바로 올릴 수 있습니다. 인식은 기기 안에서만 하고 사진을 서버로 보내지 않습니다.
@@ -1230,7 +1236,7 @@ const ALIAS = {
 };
 CARDS.forEach(function(c){ if(ALIAS[c.id]) c.search += ' ' + ALIAS[c.id].toLowerCase(); });
 
-const EMPTY = Object.freeze({q:0,f:0,p:'',s:'미등록',m:''});
+const EMPTY = Object.freeze({q:0,f:0,p:'',pf:'',s:'미등록',m:''});
 const LS_KEY = 'riftbound-inventory-v1';
 
 /* 공개 저장소에 올라가도 되는 값만 여기 둔다. sync 키는 여기에 없다(주소/입력으로만 받아 localStorage 보관). */
@@ -1282,9 +1288,15 @@ function parsePrice(v){
   return (isFinite(n) && n>0) ? Math.round(n*100)/100 : 0;
 }
 function priceOf(r){ return parsePrice(r.p); }
+/* 포일 단가 — 비어 있으면 일반 단가로 계산한다 */
+function foilPriceOf(r){
+  var pf = parsePrice(r.pf);
+  return pf > 0 ? pf : parsePrice(r.p);
+}
 function valueOf(c){
   var r = rec(c.id);
-  return (r.q + r.f) * priceOf(r);
+  if(isFoilOnly(c)) return ((r.q||0) + (r.f||0)) * priceOf(r);
+  return (r.q||0)*priceOf(r) + (r.f||0)*foilPriceOf(r);
 }
 function fmtUsd(n){
   n = Number(n)||0;
@@ -1363,6 +1375,14 @@ function stepperHTML(field, label, val){
     + '</div>';
 }
 
+function priceRowHTML(field, label, val, aria){
+  return '<div class="price-row'+(field==='pf'?' foil':'')+'">'
+    + '<span class="lbl">'+label+'</span>'
+    + '<div class="c-price"><span class="cur">$</span>'
+    + '<input class="price" data-field="'+field+'" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="'+esc(val)+'" aria-label="'+esc(aria)+'">'
+    + '</div></div>';
+}
+
 function rowHTML(c){
   var r = rec(c.id);
   var doms = c.dom.split(' / ');
@@ -1373,6 +1393,13 @@ function rowHTML(c){
     ? '<div class="c-stock single" title="Rare 이상은 부스터에서 Foil로만 나옵니다">'
         + stepperHTML('f','수량 (Foil)',r.f) + '</div>'
     : '<div class="c-stock">'+stepperHTML('q','일반',r.q)+stepperHTML('f','Foil',r.f)+'</div>';
+  /* Rare 이상은 Foil 단가 한 칸, 일반·특별은 일반 단가·포일 단가 두 칸 */
+  var pricesHTML = '<div class="c-prices">'
+    + (foilOnly
+        ? priceRowHTML('p','Foil',r.p, c.ko+' 포일 단가(USD)')
+        : priceRowHTML('p','일반',r.p, c.ko+' 일반(논포일) 단가(USD)')
+          + priceRowHTML('pf','Foil',r.pf, c.ko+' 포일 단가(USD)'))
+    + '</div>';
 
   return '<article class="row'+(c.banned?' is-banned':'')+(foilOnly?' is-foil-only':'')+'" data-id="'+esc(c.id)+'" data-rar="'+esc(c.rar)+'">'
     + '<div class="c-no"><span class="no">'+esc(c.num)+'</span><span class="den">/298</span></div>'
@@ -1389,7 +1416,7 @@ function rowHTML(c){
     + '</div>'
     + stockHTML
     + '<div class="c-foot">'
-    + '<div class="c-price"><span class="cur">$</span><input class="price" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="'+esc(r.p)+'" aria-label="'+esc(c.ko)+' 이베이 판매 단가(USD)"></div>'
+    + pricesHTML
     + '<div class="c-status"><select class="status" data-v="'+esc(r.s)+'" aria-label="'+esc(c.ko)+' 등록 상태">'
       + STATUSES.map(function(s){ return '<option value="'+s+'"'+(r.s===s?' selected':'')+'>'+s+'</option>'; }).join('')
       + '</select></div>'
@@ -1427,6 +1454,7 @@ function updateRowValue(row, c){
 
 function updateSummary(visibleCount){
   var qty=0, foil=0, kinds=0, reg=0, unreg=0, value=0;
+  var vReg=0, vFoil=0;
 
   for(var i=0;i<CARDS.length;i++){
     var c = CARDS[i];
@@ -1434,7 +1462,15 @@ function updateSummary(visibleCount){
     if(!r) continue;
     var s = (r.q||0) + (r.f||0);
     if(s>0){
-      qty += s; foil += (r.f||0); kinds++; value += s * priceOf(r);
+      qty += s; foil += (r.f||0); kinds++;
+      var pReg = priceOf(r), pFoil = foilPriceOf(r);
+      if(isFoilOnly(c)){
+        /* Rare 이상은 Foil 단가 한 칸 → 전부 포일로 잡는다 */
+        value += s * pReg; vFoil += s * pReg;
+      } else {
+        var aReg = (r.q||0) * pReg, aFoil = (r.f||0) * pFoil;
+        value += aReg + aFoil; vReg += aReg; vFoil += aFoil;
+      }
     }
     if(s > 0){
       if(r.s === '등록됨') reg++;
@@ -1447,6 +1483,8 @@ function updateSummary(visibleCount){
   document.getElementById('sReg').innerHTML = fmtInt(reg)+'<span class="u">종</span>';
   document.getElementById('sRegSub').textContent = '미등록 '+fmtInt(unreg)+'종';
   document.getElementById('sValue').textContent = fmtUsd(value);
+  var sub = document.getElementById('sValueSub');
+  if(sub) sub.textContent = '일반 '+fmtUsd(vReg)+' · Foil '+fmtUsd(vFoil);
   document.getElementById('sNet').textContent = fmtUsd(value*(1-FEE_RATE));
   document.getElementById('sNetSub').textContent = '수수료 '+fmtUsd(value*FEE_RATE);
 
@@ -1479,7 +1517,7 @@ function prune(){
   Object.keys(state.cards).forEach(function(id){
     var r = state.cards[id];
     if(!r) return;
-    if((r.q||0)===0 && (r.f||0)===0 && !r.p && !r.m && (r.s==='미등록'||!r.s)) return;
+    if((r.q||0)===0 && (r.f||0)===0 && !r.p && !r.pf && !r.m && (r.s==='미등록'||!r.s)) return;
     out[id] = r;
   });
   state.cards = out;
@@ -1543,6 +1581,7 @@ function load(){
             q: clampQty(v.q),
             f: clampQty(v.f),
             p: (v.p===0 || v.p) ? String(v.p) : '',
+            pf: (v.pf===0 || v.pf) ? String(v.pf) : '',
             s: STATUSES.indexOf(v.s)>-1 ? v.s : '미등록',
             m: String(v.m||'').slice(0,300)
           };
@@ -1856,6 +1895,7 @@ function syncApplyRemote(data, updatedAt){
     next[id] = {
       q: clampQty(v.q), f: clampQty(v.f),
       p: (v.p===0 || v.p) ? String(v.p) : '',
+      pf: (v.pf===0 || v.pf) ? String(v.pf) : '',
       s: STATUSES.indexOf(v.s)>-1 ? v.s : '미등록',
       m: String(v.m||'').slice(0,300)
     };
@@ -2055,7 +2095,7 @@ function onChange(e){
   if(!c) return;
 
   var r = state.cards[c.id];
-  if(!r){ r = state.cards[c.id] = {q:0,f:0,p:'',s:'미등록',m:''}; }
+  if(!r){ r = state.cards[c.id] = {q:0,f:0,p:'',pf:'',s:'미등록',m:''}; }
 
   if(t.classList.contains('num')){
     var field = t.dataset.field;
@@ -2068,7 +2108,10 @@ function onChange(e){
     return;
   }
   if(t.classList.contains('price')){
-    r.p = t.value;
+    var pfld = t.dataset.field === 'pf' ? 'pf' : 'p';
+    r[pfld] = t.value;
+    /* Rare 이상은 단가 칸이 하나 — p·pf를 같이 맞춰 둔다 */
+    if(isFoilOnly(c)){ r.p = t.value; r.pf = t.value; }
     updateRowValue(row, c);
     updateSummary();
     scheduleSave();
@@ -2095,10 +2138,14 @@ function onBlur(e){
   var c = BY_ID[row.dataset.id];
   if(!c) return;
   if(t.classList.contains('price')){
-    var p = parsePrice(t.value);
-    t.value = p>0 ? p.toFixed(2) : '';
+    var p2 = parsePrice(t.value);
+    t.value = p2>0 ? p2.toFixed(2) : '';
     var r = state.cards[c.id];
-    if(r){ r.p = t.value; }
+    if(r){
+      var pfld2 = t.dataset.field === 'pf' ? 'pf' : 'p';
+      r[pfld2] = t.value;
+      if(isFoilOnly(c)){ r.p = t.value; r.pf = t.value; }
+    }
     updateRowValue(row, c);
     updateSummary();
     scheduleSave();
@@ -2124,7 +2171,7 @@ function onClick(e){
 
   var field = btn.dataset.field || 'q';
   var r = state.cards[c.id];
-  if(!r){ r = state.cards[c.id] = {q:0,f:0,p:'',s:'미등록',m:''}; }
+  if(!r){ r = state.cards[c.id] = {q:0,f:0,p:'',pf:'',s:'미등록',m:''}; }
 
   var cur = r[field] || 0;
   var next = btn.dataset.act === 'inc' ? Math.min(cur+1, 9999) : Math.max(cur-1, 0);
@@ -2163,15 +2210,17 @@ function csvCell(v){
 
 function buildCSV(){
   var rows = exportList();
-  var head = ['카드번호','변형','영문명','한글명','희귀도','유형','영역','일반 수량','Foil 수량','단가 USD','금액 USD','등록 상태','이베이 제목','메모'];
+  var head = ['카드번호','변형','영문명','한글명','희귀도','유형','영역','일반 수량','Foil 수량','단가 USD','포일 단가 USD','금액 USD','등록 상태','이베이 제목','메모'];
   var lines = [head.map(csvCell).join(',')];
   rows.forEach(function(c){
     var r = rec(c.id);
     var p = priceOf(r);
+    var pf = foilPriceOf(r);
+    var amount = isFoilOnly(c) ? ((r.q||0)+(r.f||0))*p : (r.q||0)*p + (r.f||0)*pf;
     lines.push([
       c.num+'/298', c.variant || '일반', c.en, c.ko, RAR_KO[c.rar]||c.rar,
       KIND_EN[c.kind]||c.kind, c.dom, r.q, r.f,
-      p ? p.toFixed(2) : '', ((r.q+r.f)*p).toFixed(2),
+      p ? p.toFixed(2) : '', pf ? pf.toFixed(2) : '', amount.toFixed(2),
       r.s, ebayTitle(c), r.m || ''
     ].map(csvCell).join(','));
   });
@@ -2199,7 +2248,11 @@ function buildListingText(){
     var totalQty = r.q + r.f;
     var stock = totalQty + ' available' + (r.f ? ' (' + r.f + ' foil)' : '');
     var name = c.en + ' (' + c.ko + ')';
-    L.push(n + '. ' + name + ' — OGN ' + c.num + '/298 · ' + (KIND_EN[c.kind]||c.kind) + ' · ' + c.rar + ' · ' + stock + ' — ' + fmtUsd(priceOf(r)));
+    var priceTxt = fmtUsd(priceOf(r));
+    if(!isFoilOnly(c) && parsePrice(r.pf)>0 && parsePrice(r.pf)!==priceOf(r)){
+      priceTxt += ' (foil ' + fmtUsd(parsePrice(r.pf)) + ')';
+    }
+    L.push(n + '. ' + name + ' — OGN ' + c.num + '/298 · ' + (KIND_EN[c.kind]||c.kind) + ' · ' + c.rar + ' · ' + stock + ' — ' + priceTxt);
   });
 
   L.push('------------------------------------------------------------');
@@ -2305,6 +2358,7 @@ function doImportText(text){
     state.cards[id] = {
       q: clampQty(v.q), f: clampQty(v.f),
       p: (v.p===0 || v.p) ? String(v.p) : '',
+      pf: (v.pf===0 || v.pf) ? String(v.pf) : '',
       s: STATUSES.indexOf(v.s)>-1 ? v.s : '미등록',
       m: String(v.m||'').slice(0,300)
     };
@@ -2914,7 +2968,7 @@ function scanAgain(){
 function scanAdd(card, kind){
   if(!card) return;
   var r = state.cards[card.id];
-  if(!r) r = state.cards[card.id] = { q: 0, f: 0, p: '', s: '미등록', m: '' };
+  if(!r) r = state.cards[card.id] = { q: 0, f: 0, p: '', pf: '', s: '미등록', m: '' };
   var field = isFoilOnly(card) ? 'f' : (kind === 'f' ? 'f' : 'q');
   r[field] = Math.min(9999, (r[field] || 0) + 1);
   scheduleSave();
