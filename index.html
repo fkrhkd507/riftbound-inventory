@@ -566,7 +566,7 @@
         <span class="sub" id="sRegSub">미등록 0종</span>
       </div>
       <div class="stat accent">
-        <span class="k">예상 총액 (USD)</span>
+        <span class="k" id="sValueLabel">예상 총액 (USD)</span>
         <strong id="sValue">$0.00</strong>
         <span class="sub" id="sValueSub">일반 + Foil × 각 단가</span>
       </div>
@@ -705,6 +705,7 @@ const FEE_RATE = 0.14;
 /* Rare 이상은 부스터 팩에서 Foil로만 나오므로 Foil 단일 수량(foilQty)으로 관리한다 */
 const FOIL_ONLY_RAR = {Rare:1, Epic:1, Showcase:1, Overnumber:1};
 function isFoilOnly(c){ return !!(c && FOIL_ONLY_RAR[c.rar]); }
+function isNormalOnly(c){ return !!(c && c.kind === '룬' && !isFoilOnly(c)); }
 
 /* ---- 카드 데이터: [번호, 한글명, 영문명, 희귀도, 유형, 영역, 인쇄, 밴] ---- */
 const CARDS_RAW = [
@@ -1144,6 +1145,7 @@ function foilPriceOf(r){
 function valueOf(c){
   var r = rec(c.id);
   if(isFoilOnly(c)) return ((r.q||0) + (r.f||0)) * priceOf(r);
+  if(isNormalOnly(c)) return (r.q||0) * priceOf(r);
   return (r.q||0)*priceOf(r) + (r.f||0)*foilPriceOf(r);
 }
 function fmtUsd(n){
@@ -1174,7 +1176,7 @@ function matches(c){
   if(f.rar !== 'All' && c.rar !== f.rar) return false;
 
   var r = rec(c.id);
-  if(f.owned && (r.q + r.f) <= 0) return false;
+  if(f.owned && (isNormalOnly(c) ? (r.q||0) : (r.q + r.f)) <= 0) return false;
 
   var raw = state.query.trim();
   if(!raw) return true;
@@ -1237,16 +1239,22 @@ function rowHTML(c){
   var value = valueOf(c);
   var out = (r.q + r.f) === 0;
   var foilOnly = isFoilOnly(c);
+  var normalOnly = isNormalOnly(c);
   var stockHTML = foilOnly
     ? '<div class="c-stock single" title="Rare 이상은 부스터에서 Foil로만 나옵니다">'
         + stepperHTML('f','수량 (Foil)',r.f) + '</div>'
-    : '<div class="c-stock">'+stepperHTML('q','일반',r.q)+stepperHTML('f','Foil',r.f)+'</div>';
-  /* Rare 이상은 Foil 단가 한 칸, 일반·특별은 일반 단가·포일 단가 두 칸 */
+    : normalOnly
+      ? '<div class="c-stock single" title="기본 룬 카드는 일반(논포일)으로만 나옵니다">'
+          + stepperHTML('q','수량 (일반)',r.q) + '</div>'
+      : '<div class="c-stock">'+stepperHTML('q','일반',r.q)+stepperHTML('f','Foil',r.f)+'</div>';
+  /* Rare 이상은 Foil 단가 한 칸, 기본 룬은 일반 단가 한 칸, 나머지 일반·특별은 두 칸 */
   var pricesHTML = '<div class="c-prices">'
     + (foilOnly
         ? priceRowHTML('p','Foil',r.p, c.ko+' 포일 단가(USD)')
-        : priceRowHTML('p','일반',r.p, c.ko+' 일반(논포일) 단가(USD)')
-          + priceRowHTML('pf','Foil',r.pf, c.ko+' 포일 단가(USD)'))
+        : normalOnly
+          ? priceRowHTML('p','일반',r.p, c.ko+' 일반 단가(USD)')
+          : priceRowHTML('p','일반',r.p, c.ko+' 일반(논포일) 단가(USD)')
+            + priceRowHTML('pf','Foil',r.pf, c.ko+' 포일 단가(USD)'))
     + '</div>';
 
   return '<article class="row'+(c.banned?' is-banned':'')+(foilOnly?' is-foil-only':'')+'" data-id="'+esc(c.id)+'" data-rar="'+esc(c.rar)+'">'
@@ -1297,30 +1305,39 @@ function updateRowValue(row, c){
   el.textContent = fmtUsd(v);
   el.classList.toggle('has', v>0);
   el.classList.toggle('zero', v===0);
-  row.classList.toggle('is-out', (rec(c.id).q + rec(c.id).f) === 0);
+  row.classList.toggle('is-out', (isNormalOnly(c) ? (rec(c.id).q||0) : (rec(c.id).q + rec(c.id).f)) === 0);
 }
 
 function updateSummary(visibleCount){
   var qty=0, foil=0, kinds=0, reg=0, unreg=0, value=0;
   var vReg=0, vFoil=0;
+  var allValue=0;
+  var isFiltered = state.filters.rar !== 'All' || state.filters.owned || state.filters.hideBanned || !!state.query.trim();
 
   for(var i=0;i<CARDS.length;i++){
     var c = CARDS[i];
     var r = state.cards[c.id];
     if(!r) continue;
-    var s = (r.q||0) + (r.f||0);
+    var qVal = r.q||0;
+    var fVal = isNormalOnly(c) ? 0 : (r.f||0);
+    var s = qVal + fVal;
+    var pReg = priceOf(r), pFoil = foilPriceOf(r);
+    var cardVal = 0, cReg = 0, cFoil = 0;
     if(s>0){
-      qty += s; foil += (r.f||0); kinds++;
-      var pReg = priceOf(r), pFoil = foilPriceOf(r);
       if(isFoilOnly(c)){
-        /* Rare 이상은 Foil 단가 한 칸 → 전부 포일로 잡는다 */
-        value += s * pReg; vFoil += s * pReg;
+        cardVal = s * pReg; cFoil = cardVal;
+      } else if(isNormalOnly(c)){
+        cardVal = qVal * pReg; cReg = cardVal;
       } else {
-        var aReg = (r.q||0) * pReg, aFoil = (r.f||0) * pFoil;
-        value += aReg + aFoil; vReg += aReg; vFoil += aFoil;
+        cReg = qVal * pReg; cFoil = fVal * pFoil;
+        cardVal = cReg + cFoil;
       }
+      allValue += cardVal;
     }
-    if(s > 0){
+    if(isFiltered && !matches(c)) continue;
+    if(s>0){
+      qty += s; foil += fVal; kinds++;
+      value += cardVal; vReg += cReg; vFoil += cFoil;
       if(r.s === '등록됨') reg++;
       else if(r.s === '미등록') unreg++;
     }
@@ -1330,13 +1347,22 @@ function updateSummary(visibleCount){
   document.getElementById('sQtySub').textContent = '보유 '+kinds+'종' + (foil ? ' · Foil '+fmtInt(foil)+'장' : '');
   document.getElementById('sReg').innerHTML = fmtInt(reg)+'<span class="u">종</span>';
   document.getElementById('sRegSub').textContent = '미등록 '+fmtInt(unreg)+'종';
+  var vLabel = document.getElementById('sValueLabel');
+  if(vLabel){
+    if(!isFiltered) vLabel.textContent = '예상 총액 (USD)';
+    else if(state.filters.rar !== 'All' && !state.filters.owned && !state.filters.hideBanned && !state.query.trim()) vLabel.textContent = state.filters.rar + ' 총액 (USD)';
+    else vLabel.textContent = '필터 총액 (USD)';
+  }
   document.getElementById('sValue').textContent = fmtUsd(value);
   var sub = document.getElementById('sValueSub');
-  if(sub) sub.textContent = '일반 '+fmtUsd(vReg)+' · Foil '+fmtUsd(vFoil);
+  if(sub) sub.textContent = isFiltered ? ('일반 '+fmtUsd(vReg)+' · Foil '+fmtUsd(vFoil)+' · 전체 '+fmtUsd(allValue)) : ('일반 '+fmtUsd(vReg)+' · Foil '+fmtUsd(vFoil));
   document.getElementById('sNet').textContent = fmtUsd(value*(1-FEE_RATE));
   document.getElementById('sNetSub').textContent = '수수료 '+fmtUsd(value*FEE_RATE);
-
-
+  var sc = document.getElementById('shownCount');
+  if(sc){
+    var shownLen = typeof visibleCount === 'number' ? visibleCount : CARDS.filter(matches).length;
+    sc.innerHTML = '표시 중 <b>'+fmtInt(shownLen)+'</b> / '+CARDS.length+'종 · 합계 <b>'+fmtUsd(value)+'</b>';
+  }
 }
 
 /* ---------------- 저장 ---------------- */
@@ -2064,11 +2090,11 @@ function buildCSV(){
     var r = rec(c.id);
     var p = priceOf(r);
     var pf = foilPriceOf(r);
-    var amount = isFoilOnly(c) ? ((r.q||0)+(r.f||0))*p : (r.q||0)*p + (r.f||0)*pf;
+    var amount = isFoilOnly(c) ? ((r.q||0)+(r.f||0))*p : isNormalOnly(c) ? (r.q||0)*p : (r.q||0)*p + (r.f||0)*pf;
     lines.push([
       c.num+'/298', c.variant || '일반', c.en, c.ko, RAR_KO[c.rar]||c.rar,
-      KIND_EN[c.kind]||c.kind, c.dom, r.q, r.f,
-      p ? p.toFixed(2) : '', pf ? pf.toFixed(2) : '', amount.toFixed(2),
+      KIND_EN[c.kind]||c.kind, c.dom, r.q, isNormalOnly(c) ? 0 : r.f,
+      p ? p.toFixed(2) : '', (isNormalOnly(c) || !pf) ? '' : pf.toFixed(2), amount.toFixed(2),
       r.s, ebayTitle(c), r.m || ''
     ].map(csvCell).join(','));
   });
@@ -2093,11 +2119,12 @@ function buildListingText(){
   rows.forEach(function(c, i){
     var r = rec(c.id);
     var n = String(i+1).padStart(2,'0');
-    var totalQty = r.q + r.f;
-    var stock = totalQty + ' available' + (r.f ? ' (' + r.f + ' foil)' : '');
+    var fQty = isNormalOnly(c) ? 0 : (r.f||0);
+    var totalQty = r.q + fQty;
+    var stock = totalQty + ' available' + (fQty ? ' (' + fQty + ' foil)' : '');
     var name = c.en + ' (' + c.ko + ')';
     var priceTxt = fmtUsd(priceOf(r));
-    if(!isFoilOnly(c) && parsePrice(r.pf)>0 && parsePrice(r.pf)!==priceOf(r)){
+    if(!isFoilOnly(c) && !isNormalOnly(c) && parsePrice(r.pf)>0 && parsePrice(r.pf)!==priceOf(r)){
       priceTxt += ' (foil ' + fmtUsd(parsePrice(r.pf)) + ')';
     }
     L.push(n + '. ' + name + ' — OGN ' + c.num + '/298 · ' + (KIND_EN[c.kind]||c.kind) + ' · ' + c.rar + ' · ' + stock + ' — ' + priceTxt);
