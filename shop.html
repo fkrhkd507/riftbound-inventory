@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c13">
+<title>K-Card Proxy | Korean TCG Shop</title>
+<meta name="description" content="Authentic Korean Riftbound (League of Legends) and Pokémon 30th Celebration singles, shipped worldwide from Seoul. PayPal G&S, tracked K-Packet / EMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080a11; --bg2:#0c0f19; --panel:#11151f; --panel2:#161b27; --line:#242c3d; --line2:#1b2130;
+    --txt:#edf1fa; --txt2:#c2cade; --mut:#8d97ae; --dim:#6a7488;
+    --gold:#e6c481; --gold2:#b8913f; --ok:#3fce93; --blue:#6aa8ff; --violet:#b493ff; --bad:#ef6270;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 560px at 10% -10%, rgba(230,196,129,.12), transparent 60%),
+      radial-gradient(900px 520px at 95% 0%, rgba(106,168,255,.10), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:rgba(8,10,17,.82);border-bottom:1px solid var(--line2)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#1d2437,#0f1420);border:1px solid #2b3550;color:var(--gold);font-size:17px}
+  .brand small{display:block;font-weight:600;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+  .spacer{flex:1}
+  .toplink{color:var(--txt2);font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:10px}
+  .toplink:hover{background:var(--panel);text-decoration:none;color:var(--txt)}
+  .cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);
+    color:var(--txt);padding:9px 14px;border-radius:12px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .cartbtn:hover{border-color:var(--gold2)}
+  .cartbtn .n{background:var(--gold);color:#1a1206;border-radius:999px;min-width:20px;height:20px;
+    display:inline-grid;place-items:center;font-size:11.5px;font-weight:800;padding:0 5px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 22px}
+  .hero h1{margin:0 0 10px;font-size:clamp(26px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin:0;color:var(--txt2);max-width:720px;font-size:15.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12.5px;font-weight:600;color:var(--txt2);background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+  .chip b{color:var(--txt);font-weight:700}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+  .tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .tab{border:0;background:transparent;color:var(--mut);font-weight:700;font-size:13.5px;
+    padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,#232c42,#1a2132);color:var(--txt);box-shadow:0 1px 0 #2e3953 inset}
+  .search{flex:1;min-width:190px;display:flex;align-items:center;gap:8px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:0 12px;height:42px}
+  .search input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:14px}
+  .search input::placeholder{color:var(--dim)}
+  .search svg{opacity:.6}
+  select.sort{height:42px;background:var(--panel);color:var(--txt);border:1px solid var(--line);
+    border-radius:12px;padding:0 12px;font-size:13.5px;font-weight:600;outline:0}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+  .fchip{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;
+    padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .fchip:hover{color:var(--txt)}
+  .fchip[aria-pressed="true"]{border-color:var(--gold2);background:rgba(230,196,129,.10);color:var(--gold)}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px;color:var(--mut);font-size:13px}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);
+    border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:#33405c}
+  .thumb{position:relative;aspect-ratio:3/4.2;background:#0b0e16;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:#3b4560;font-size:30px;font-weight:800}
+  .tag{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;letter-spacing:.03em;
+    text-transform:uppercase;padding:4px 7px;border-radius:6px;background:rgba(8,10,17,.78);border:1px solid #2c3550;color:var(--txt2)}
+  .tag.r-Rare{color:#7fb8ff;border-color:#2f4a70}
+  .tag.r-Epic{color:#c4a6ff;border-color:#463a6b}
+  .tag.r-Showcase{color:var(--gold);border-color:#6a5527}
+  .tag.r-Overnumber{color:#ff9d72;border-color:#6d3a2a}
+  .tag.r-Pokemon{color:#ffd166;border-color:#6b5525}
+  .body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .name{font-weight:700;font-size:13.5px;line-height:1.3;min-height:2.6em}
+  .sub{font-size:11.5px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--dim)}
+  .ban{font-size:10.5px;color:#ffb3a0;border:1px solid #5b3026;border-radius:5px;padding:1px 5px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .price{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;color:var(--txt)}
+  .add{border:1px solid #3a4560;background:#1b2333;color:var(--txt);border-radius:9px;
+    padding:7px 11px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .add:hover{background:#243046;border-color:var(--gold2);color:#ffe9bd}
+  .add:active{transform:scale(.97)}
+
+  /* ---------- info ---------- */
+  .info{margin:44px 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .panel{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:16px 17px}
+  .panel h3{margin:0 0 9px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .panel p,.panel li{color:var(--txt2);font-size:13.5px;margin:0 0 6px}
+  .panel ul{margin:0;padding-left:17px}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--txt2);padding:5px 0;border-bottom:1px dashed var(--line2)}
+  .kv:last-child{border-bottom:0}
+  .kv b{color:var(--txt);font-variant-numeric:tabular-nums}
+  footer{border-top:1px solid var(--line2);margin-top:26px;padding:22px 0 60px;color:var(--dim);font-size:12.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+  /* ---------- cart drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(4,6,11,.62);backdrop-filter:blur(2px);opacity:0;
+    pointer-events:none;transition:opacity .18s;z-index:50}
+  .overlay.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--bg2);
+    border-left:1px solid var(--line);z-index:60;display:flex;flex-direction:column;
+    transform:translateX(102%);transition:transform .22s ease;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+  .drawer.on{transform:translateX(0)}
+  .dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line2)}
+  .dhead h2{margin:0;font-size:16px;font-weight:800}
+  .iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--txt2);width:34px;height:34px;
+    border-radius:10px;cursor:pointer;font-size:16px;display:grid;place-items:center}
+  .items{flex:1;overflow-y:auto;padding:12px 14px}
+  .ci{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line2);align-items:center}
+  .ci img{width:52px;height:72px;object-fit:cover;border-radius:6px;background:#0b0e16}
+  .ci .nm{font-size:13px;font-weight:700;line-height:1.3}
+  .ci .mt{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .qty button{width:26px;height:26px;border:0;background:var(--panel2);color:var(--txt);font-size:14px;cursor:pointer;line-height:1}
+  .qty button:hover{background:#222b3e}
+  .qty span{min-width:26px;text-align:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .ci .lp{font-weight:800;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .ci .rm{border:0;background:transparent;color:var(--dim);font-size:11.5px;cursor:pointer;padding:2px 0;text-decoration:underline}
+  .ci .rm:hover{color:var(--bad)}
+  .empty{margin:34px 10px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6}
+  .dfoot{border-top:1px solid var(--line);padding:14px 18px 18px;background:var(--panel)}
+  .shiprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .shiprow label{font-size:12.5px;color:var(--mut);font-weight:600}
+  .shiprow select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;
+    padding:7px 9px;font-size:13px;font-weight:600;outline:0}
+  .tot{display:flex;justify-content:space-between;font-size:13.5px;color:var(--txt2);padding:3px 0}
+  .tot.big{font-size:17px;color:var(--txt);font-weight:800;padding-top:9px;margin-top:5px;border-top:1px solid var(--line2)}
+  .tot b{font-variant-numeric:tabular-nums}
+  .order{display:grid;gap:8px;margin-top:13px}
+  .obut{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:11px 12px;
+    font-weight:800;font-size:13.5px;cursor:pointer;border:1px solid transparent;width:100%}
+  .obut.primary{background:linear-gradient(180deg,#f0d49b,#d9b872);color:#221a08}
+  .obut.primary:hover{background:linear-gradient(180deg,#f7e0b2,#e3c384)}
+  .obut.ghost{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+  .obut.ghost:hover{border-color:var(--gold2)}
+  .obut:disabled{opacity:.45;cursor:not-allowed}
+  .fine{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#1b2436;border:1px solid #33405c;color:var(--txt);padding:11px 16px;border-radius:11px;
+    font-size:13px;font-weight:600;z-index:80;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .name{font-size:12.5px}
+    .hero{padding:26px 0 16px}
+    .toplink.hide-sm{display:none}
+    .bar{height:58px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <span>K-Card Proxy<small>Korean TCG Shop</small></span>
+    </div>
+    <div class="spacer"></div>
+    <a class="toplink hide-sm" href="https://x.com/KCardProxy" target="_blank" rel="noopener">X / DM</a>
+    <a class="toplink hide-sm" href="mailto:ourinon00@gmail.com">Email</a>
+    <button class="cartbtn" id="cartOpen">🛒 Cart <span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Authentic <em>Korean</em> TCG singles,<br>shipped worldwide from Seoul.</h1>
+    <p>Riftbound: League of Legends (Origins / OGN) and Pokémon 30th Celebration (M6a) — Korean-print cards, Near Mint, sleeved and top-loaded. Order from the cart by Google Form, email, or X DM; we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.</p>
+    <div class="chips">
+      <span class="chip"><b>NM</b> condition</span>
+      <span class="chip"><b>PayPal G&amp;S</b> buyer protection</span>
+      <span class="chip"><b>K-Packet</b> tracked · US $8.99</span>
+      <span class="chip"><b>+$0.25</b> per extra card</span>
+      <span class="chip"><b>EMS / DHL</b> on request</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Category">
+      <button class="tab" role="tab" data-tab="all" aria-selected="true">All cards</button>
+      <button class="tab" role="tab" data-tab="rift" aria-selected="false">Riftbound</button>
+      <button class="tab" role="tab" data-tab="poke" aria-selected="false">Pokémon 30th</button>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search card, number, rarity (e.g. 029, Kai'Sa, Magikarp)" autocomplete="off">
+    </div>
+    <select class="sort" id="sort" aria-label="Sort">
+      <option value="def">Sort: Featured</option>
+      <option value="lo">Price: low → high</option>
+      <option value="hi">Price: high → low</option>
+      <option value="az">Name: A → Z</option>
+    </select>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="meta">
+    <span id="count"></span>
+    <span>Prices in USD · shipping added at order</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="none" style="display:none"></div>
+
+  <section class="info">
+    <div class="panel">
+      <h3>Payment &amp; shipping</h3>
+      <div class="kv"><span>Payment</span><b>PayPal Goods &amp; Services</b></div>
+      <div class="kv"><span>K-Packet — United States</span><b>$8.99 + $0.25 / extra card</b></div>
+      <div class="kv"><span>K-Packet — International</span><b>$9.49 + $0.25 / extra card</b></div>
+      <div class="kv"><span>EMS / DHL express</span><b>Quoted per order</b></div>
+      <p style="margin-top:10px">All shipments are tracked and dispatched from Seoul, South Korea. Orders are packed in a sleeve + top-loader + bubble mailer.</p>
+    </div>
+    <div class="panel">
+      <h3>How ordering works</h3>
+      <ul>
+        <li>Add every card you want to the cart — quantity is not limited online.</li>
+        <li>Send the order by <b>Google Form</b>, <b>email</b>, or <b>X DM</b> (<a href="https://x.com/KCardProxy" target="_blank" rel="noopener">@KCardProxy</a>).</li>
+        <li>We confirm availability and reply within 24 hours with a PayPal G&amp;S invoice including exact shipping.</li>
+        <li>Nothing is charged until you approve the invoice.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Cards &amp; condition</h3>
+      <ul>
+        <li>Korean-print originals (OGN / M6a), never proxies or reprints unless labelled.</li>
+        <li>Near Mint condition — pulled and stored sleeved. Close-up photos on request before you pay.</li>
+        <li>Riftbound cards marked <span class="ban">BANNED</span> are the Riot-sanctioned-play banned list; sold as collector pieces.</li>
+        <li>Buying in volume or hunting a full set? Ask for a bundle quote.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>K-Card Proxy · Seoul, South Korea · <a href="mailto:ourinon00@gmail.com">ourinon00@gmail.com</a> · <a href="https://x.com/KCardProxy" target="_blank" rel="noopener">@KCardProxy</a></span>
+    <span>Prices update with the Korean market; final total is confirmed by invoice.</span>
+  </div>
+</footer>
+
+<div class="overlay" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dhead">
+    <h2>Your cart</h2>
+    <button class="iconbtn" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <div class="shiprow">
+      <label for="dest">Ship to</label>
+      <select id="dest">
+        <option value="us">United States — K-Packet $8.99</option>
+        <option value="intl">International — K-Packet $9.49</option>
+      </select>
+    </div>
+    <div class="tot"><span id="subL">Subtotal</span><b id="subV">$0.00</b></div>
+    <div class="tot"><span id="shipL">Shipping (1 card)</span><b id="shipV">$8.99</b></div>
+    <div class="tot big"><span>Total</span><b id="totV">$0.00</b></div>
+    <div class="order">
+      <button class="obut primary" id="btnForm">📋 Order via Google Form</button>
+      <button class="obut ghost" id="btnMail">✉️ Order via Email</button>
+      <button class="obut ghost" id="btnDM">𝕏 Order via X DM</button>
+    </div>
+    <div class="fine">PayPal G&amp;S invoice sent after we confirm stock. Exact shipping (EMS/DHL available) is quoted in the invoice — you approve before paying.</div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== catalogue ===== */
+const RIFT = [{"id":"001","en":"Blazing Scorcher","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/001.webp","ban":false},{"id":"002","en":"Brazen Buccaneer","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/002.webp","ban":false},{"id":"003","en":"Chemtech Enforcer","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/003.webp","ban":false},{"id":"004","en":"Cleave","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/004.webp","ban":false},{"id":"005","en":"Disintegrate","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/005.webp","ban":false},{"id":"006","en":"Flame Chompers","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/006.webp","ban":false},{"id":"007","en":"Fury Rune","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/007.webp","ban":false},{"id":"008","en":"Get Excited!","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/008.webp","ban":false},{"id":"009","en":"Hextech Ray","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/009.webp","ban":false},{"id":"010","en":"Legion Rearguard","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/010.webp","ban":false},{"id":"011","en":"Magma Wurm","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/011.webp","ban":false},{"id":"012","en":"Noxus Hopeful","rar":"Common","dom":"분노","p":1.79,"img":"img/rift/012.webp","ban":false},{"id":"013","en":"Pouty Poro","rar":"Common","dom":"분노","p":2.19,"img":"img/rift/013.webp","ban":false},{"id":"014","en":"Sky Splitter","rar":"Common","dom":"분노","p":0.4,"img":"img/rift/014.webp","ban":false},{"id":"015","en":"Captain Farron","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/015.webp","ban":false},{"id":"016","en":"Dangerous Duo","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/016.webp","ban":false},{"id":"017","en":"Iron Ballista","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/017.webp","ban":false},{"id":"018","en":"Noxus Saboteur","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/018.webp","ban":false},{"id":"019","en":"Raging Soul","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/019.webp","ban":false},{"id":"020","en":"Scrapyard Champion","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/020.webp","ban":false},{"id":"021","en":"Sun Disc","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/021.webp","ban":false},{"id":"022","en":"Thermo Beam","rar":"Uncommon","dom":"분노","p":1.49,"img":"img/rift/022.webp","ban":false},{"id":"023","en":"Unlicensed Armory","rar":"Uncommon","dom":"분노","p":0.4,"img":"img/rift/023.webp","ban":false},{"id":"024","en":"Void Seeker","rar":"Uncommon","dom":"분노","p":1.49,"img":"img/rift/024.webp","ban":false},{"id":"025","en":"Blind Fury","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/025.webp","ban":false},{"id":"026","en":"Brynhir Thundersong","rar":"Rare","dom":"분노","p":1.89,"img":"img/rift/026.webp","ban":false},{"id":"027","en":"Darius, Trifarian","rar":"Rare","dom":"분노","p":1.99,"img":"img/rift/027.webp","ban":false},{"id":"028","en":"Draven, Showboat","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/028.webp","ban":false},{"id":"029","en":"Falling Star","rar":"Rare","dom":"분노","p":6.9,"img":"img/rift/029.webp","ban":false},{"id":"030","en":"Jinx, Demolitionist","rar":"Rare","dom":"분노","p":1.29,"img":"img/rift/030.webp","ban":false},{"id":"031","en":"Raging Firebrand","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/031.webp","ban":false},{"id":"032","en":"Ravenborn Tome","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/032.webp","ban":false},{"id":"033","en":"Shakedown","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/033.webp","ban":false},{"id":"034","en":"Tryndamere, Barbarian","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/034.webp","ban":false},{"id":"035","en":"Vayne, Hunter","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/035.webp","ban":false},{"id":"036","en":"Vi, Destructive","rar":"Rare","dom":"분노","p":0.4,"img":"img/rift/036.webp","ban":false},{"id":"037","en":"Immortal Phoenix","rar":"Epic","dom":"분노","p":5.19,"img":"img/rift/037.webp","ban":false},{"id":"039","en":"Kai'Sa, Survivor","rar":"Epic","dom":"분노","p":36.0,"img":"img/rift/039.webp","ban":false},{"id":"040","en":"Seal of Rage","rar":"Epic","dom":"분노","p":13.69,"img":"img/rift/040.webp","ban":false},{"id":"041","en":"Volibear, Furious","rar":"Epic","dom":"분노","p":2.59,"img":"img/rift/041.webp","ban":false},{"id":"042","en":"Calm Rune","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/042.webp","ban":false},{"id":"043","en":"Charm","rar":"Common","dom":"평온","p":2.19,"img":"img/rift/043.webp","ban":false},{"id":"044","en":"Clockwork Keeper","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/044.webp","ban":false},{"id":"045","en":"Defy","rar":"Common","dom":"평온","p":2.89,"img":"img/rift/045.webp","ban":false},{"id":"046","en":"En Garde","rar":"Common","dom":"평온","p":1.49,"img":"img/rift/046.webp","ban":false},{"id":"047","en":"Find Your Center","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/047.webp","ban":false},{"id":"048","en":"Meditation","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/048.webp","ban":false},{"id":"049","en":"Playful Phantom","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/049.webp","ban":false},{"id":"050","en":"Rune Prison","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/050.webp","ban":false},{"id":"051","en":"Solari Shieldbearer","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/051.webp","ban":false},{"id":"052","en":"Stalwart Poro","rar":"Common","dom":"평온","p":1.79,"img":"img/rift/052.webp","ban":false},{"id":"053","en":"Stand United","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/053.webp","ban":false},{"id":"054","en":"Sunlit Guardian","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/054.webp","ban":false},{"id":"055","en":"Wielder of Water","rar":"Common","dom":"평온","p":0.4,"img":"img/rift/055.webp","ban":false},{"id":"056","en":"Adaptatron","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/056.webp","ban":false},{"id":"057","en":"Block","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/057.webp","ban":false},{"id":"058","en":"Discipline","rar":"Uncommon","dom":"평온","p":2.19,"img":"img/rift/058.webp","ban":false},{"id":"059","en":"Eclipse Herald","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/059.webp","ban":false},{"id":"060","en":"Mask of Foresight","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/060.webp","ban":false},{"id":"061","en":"Poro Herder","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/061.webp","ban":false},{"id":"062","en":"Reinforce","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/062.webp","ban":false},{"id":"063","en":"Spirit's Refuge","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/063.webp","ban":false},{"id":"064","en":"Wind Wall","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/064.webp","ban":false},{"id":"065","en":"Wizened Elder","rar":"Uncommon","dom":"평온","p":0.4,"img":"img/rift/065.webp","ban":false},{"id":"066","en":"Ahri, Alluring","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/066.webp","ban":false},{"id":"067","en":"Blitzcrank, Impassive","rar":"Rare","dom":"평온","p":1.99,"img":"img/rift/067.webp","ban":false},{"id":"068","en":"Caitlyn, Patrolling","rar":"Rare","dom":"평온","p":5.89,"img":"img/rift/068.webp","ban":false},{"id":"069","en":"Last Stand","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/069.webp","ban":false},{"id":"070","en":"Mageseeker Warden","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/070.webp","ban":false},{"id":"071","en":"Party Favors","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/071.webp","ban":false},{"id":"072","en":"Solari Shrine","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/072.webp","ban":false},{"id":"073","en":"Sona, Harmonious","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/073.webp","ban":false},{"id":"074","en":"Taric, Protector","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/074.webp","ban":false},{"id":"075","en":"Tasty Faefolk","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/075.webp","ban":false},{"id":"076","en":"Yasuo, Remorseful","rar":"Rare","dom":"평온","p":0.4,"img":"img/rift/076.webp","ban":false},{"id":"077","en":"Zhonya's Hourglass","rar":"Rare","dom":"평온","p":3.45,"img":"img/rift/077.webp","ban":false},{"id":"078","en":"Lee Sin, Ascetic","rar":"Epic","dom":"평온","p":2.59,"img":"img/rift/078.webp","ban":false},{"id":"079","en":"Leona, Zealot","rar":"Epic","dom":"평온","p":2.59,"img":"img/rift/079.webp","ban":false},{"id":"080","en":"Mystic Reversal","rar":"Epic","dom":"평온","p":2.59,"img":"img/rift/080.webp","ban":false},{"id":"081","en":"Seal of Focus","rar":"Epic","dom":"평온","p":12.08,"img":"img/rift/081.webp","ban":false},{"id":"082","en":"Whiteflame Protector","rar":"Epic","dom":"평온","p":11.79,"img":"img/rift/082.webp","ban":false},{"id":"083","en":"Consult the Past","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/083.webp","ban":false},{"id":"084","en":"Eager Apprentice","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/084.webp","ban":false},{"id":"085","en":"Falling Comet","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/085.webp","ban":false},{"id":"086","en":"Jeweled Colossus","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/086.webp","ban":false},{"id":"087","en":"Lecturing Yordle","rar":"Common","dom":"정신","p":1.49,"img":"img/rift/087.webp","ban":false},{"id":"088","en":"Mega-Mech","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/088.webp","ban":false},{"id":"089","en":"Mind Rune","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/089.webp","ban":false},{"id":"090","en":"Orb of Regret","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/090.webp","ban":false},{"id":"091","en":"Pit Crew","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/091.webp","ban":false},{"id":"092","en":"Riptide Rex","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/092.webp","ban":false},{"id":"093","en":"Smoke Screen","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/093.webp","ban":false},{"id":"094","en":"Sprite Call","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/094.webp","ban":false},{"id":"095","en":"Stupefy","rar":"Common","dom":"정신","p":1.49,"img":"img/rift/095.webp","ban":false},{"id":"096","en":"Watchful Sentry","rar":"Common","dom":"정신","p":0.4,"img":"img/rift/096.webp","ban":false},{"id":"097","en":"Blastcone Fae","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/097.webp","ban":false},{"id":"098","en":"Energy Conduit","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/098.webp","ban":false},{"id":"099","en":"Garbage Grabber","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/099.webp","ban":false},{"id":"100","en":"Gemcraft Seer","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/100.webp","ban":false},{"id":"101","en":"Mushroom Pouch","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/101.webp","ban":false},{"id":"102","en":"Portal Rescue","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/102.webp","ban":false},{"id":"103","en":"Ravenbloom Student","rar":"Uncommon","dom":"정신","p":1.49,"img":"img/rift/103.webp","ban":false},{"id":"104","en":"Retreat","rar":"Uncommon","dom":"정신","p":1.99,"img":"img/rift/104.webp","ban":false},{"id":"105","en":"Singularity","rar":"Uncommon","dom":"정신","p":2.39,"img":"img/rift/105.webp","ban":false},{"id":"106","en":"Sprite Mother","rar":"Uncommon","dom":"정신","p":0.4,"img":"img/rift/106.webp","ban":false},{"id":"107","en":"Ava Achiever","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/107.webp","ban":false},{"id":"108","en":"Convergent Mutation","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/108.webp","ban":false},{"id":"109","en":"Dr. Mundo, Expert","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/109.webp","ban":false},{"id":"110","en":"Ekko, Recurrent","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/110.webp","ban":false},{"id":"111","en":"Heimerdinger, Inventor","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/111.webp","ban":false},{"id":"112","en":"Kai'Sa, Evolutionary","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/112.webp","ban":false},{"id":"113","en":"Malzahar, Fanatic","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/113.webp","ban":false},{"id":"114","en":"Progress Day","rar":"Rare","dom":"정신","p":1.0,"img":"img/rift/114.webp","ban":false},{"id":"115","en":"Promising Future","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/115.webp","ban":false},{"id":"116","en":"Thousand-Tailed Watcher","rar":"Rare","dom":"정신","p":15.0,"img":"img/rift/116.webp","ban":false},{"id":"117","en":"Viktor, Innovator","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/117.webp","ban":false},{"id":"118","en":"Wraith of Echoes","rar":"Rare","dom":"정신","p":0.4,"img":"img/rift/118.webp","ban":false},{"id":"119","en":"Ahri, Inquisitive","rar":"Epic","dom":"정신","p":7.19,"img":"img/rift/119.webp","ban":false},{"id":"120","en":"Seal of Insight","rar":"Epic","dom":"정신","p":12.29,"img":"img/rift/120.webp","ban":false},{"id":"121","en":"Teemo, Strategist","rar":"Epic","dom":"정신","p":4.09,"img":"img/rift/121.webp","ban":false},{"id":"122","en":"Time Warp","rar":"Epic","dom":"정신","p":40.5,"img":"img/rift/122.webp","ban":false},{"id":"123","en":"Unchecked Power","rar":"Epic","dom":"정신","p":10.29,"img":"img/rift/123.webp","ban":false},{"id":"124","en":"Arena Bar","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/124.webp","ban":false},{"id":"125","en":"Bilgewater Bully","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/125.webp","ban":false},{"id":"126","en":"Body Rune","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/126.webp","ban":false},{"id":"127","en":"Cannon Barrage","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/127.webp","ban":false},{"id":"128","en":"Challenge","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/128.webp","ban":false},{"id":"129","en":"Confront","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/129.webp","ban":false},{"id":"130","en":"Crackshot Corsair","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/130.webp","ban":false},{"id":"131","en":"Dune Drake","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/131.webp","ban":false},{"id":"132","en":"First Mate","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/132.webp","ban":false},{"id":"133","en":"Flurry of Blades","rar":"Common","dom":"육체","p":1.49,"img":"img/rift/133.webp","ban":false},{"id":"134","en":"Mobilize","rar":"Common","dom":"육체","p":1.49,"img":"img/rift/134.webp","ban":false},{"id":"135","en":"Pakaa Cub","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/135.webp","ban":false},{"id":"136","en":"Pit Rookie","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/136.webp","ban":false},{"id":"137","en":"Stormclaw Ursine","rar":"Common","dom":"육체","p":0.4,"img":"img/rift/137.webp","ban":false},{"id":"138","en":"Catalyst of Aeons","rar":"Uncommon","dom":"육체","p":1.79,"img":"img/rift/138.webp","ban":false},{"id":"139","en":"Cithria of Cloudfield","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/139.webp","ban":false},{"id":"140","en":"Herald of Scales","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/140.webp","ban":false},{"id":"141","en":"Kinkou Monk","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/141.webp","ban":false},{"id":"142","en":"Mountain Drake","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/142.webp","ban":false},{"id":"143","en":"Pirate's Haven","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/143.webp","ban":false},{"id":"144","en":"Spoils of War","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/144.webp","ban":false},{"id":"145","en":"Unyielding Spirit","rar":"Uncommon","dom":"육체","p":1.99,"img":"img/rift/145.webp","ban":false},{"id":"146","en":"Wallop","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/146.webp","ban":false},{"id":"147","en":"Wildclaw Shaman","rar":"Uncommon","dom":"육체","p":0.4,"img":"img/rift/147.webp","ban":false},{"id":"148","en":"Anivia, Primal","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/148.webp","ban":false},{"id":"149","en":"Carnivorous Snapvine","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/149.webp","ban":false},{"id":"150","en":"Kraken Hunter","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/150.webp","ban":false},{"id":"151","en":"Lee Sin, Centered","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/151.webp","ban":false},{"id":"152","en":"Mistfall","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/152.webp","ban":false},{"id":"153","en":"Overt Operation","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/153.webp","ban":false},{"id":"154","en":"Primal Strength","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/154.webp","ban":false},{"id":"155","en":"Qiyana, Victorious","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/155.webp","ban":false},{"id":"156","en":"Sabotage","rar":"Rare","dom":"육체","p":4.7,"img":"img/rift/156.webp","ban":false},{"id":"157","en":"Udyr, Wildman","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/157.webp","ban":false},{"id":"158","en":"Volibear, Imposing","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/158.webp","ban":false},{"id":"159","en":"Warwick, Hunter","rar":"Rare","dom":"육체","p":0.4,"img":"img/rift/159.webp","ban":false},{"id":"160","en":"Dazzling Aurora","rar":"Epic","dom":"육체","p":34.69,"img":"img/rift/160.webp","ban":true},{"id":"161","en":"Deadbloom Predator","rar":"Epic","dom":"육체","p":11.79,"img":"img/rift/161.webp","ban":false},{"id":"162","en":"Miss Fortune, Captain","rar":"Epic","dom":"육체","p":8.89,"img":"img/rift/162.webp","ban":false},{"id":"163","en":"Seal of Strength","rar":"Epic","dom":"육체","p":12.59,"img":"img/rift/163.webp","ban":false},{"id":"164","en":"Sett, Brawler","rar":"Epic","dom":"육체","p":7.19,"img":"img/rift/164.webp","ban":false},{"id":"165","en":"Cemetery Attendant","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/165.webp","ban":false},{"id":"166","en":"Chaos Rune","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/166.webp","ban":false},{"id":"167","en":"Ember Monk","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/167.webp","ban":false},{"id":"168","en":"Fight or Flight","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/168.webp","ban":false},{"id":"169","en":"Gust","rar":"Common","dom":"혼돈","p":2.09,"img":"img/rift/169.webp","ban":false},{"id":"170","en":"Morbid Return","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/170.webp","ban":false},{"id":"171","en":"Mystic Poro","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/171.webp","ban":false},{"id":"172","en":"Rebuke","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/172.webp","ban":false},{"id":"173","en":"Ride the Wind","rar":"Common","dom":"혼돈","p":2.39,"img":"img/rift/173.webp","ban":false},{"id":"174","en":"Sai Scout","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/174.webp","ban":false},{"id":"175","en":"Shipyard Skulker","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/175.webp","ban":false},{"id":"176","en":"Sneaky Deckhand","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/176.webp","ban":false},{"id":"177","en":"Stealthy Pursuer","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/177.webp","ban":false},{"id":"178","en":"Undercover Agent","rar":"Common","dom":"혼돈","p":0.4,"img":"img/rift/178.webp","ban":false},{"id":"179","en":"Acceptable Losses","rar":"Uncommon","dom":"혼돈","p":1.99,"img":"img/rift/179.webp","ban":false},{"id":"180","en":"Fading Memories","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/180.webp","ban":false},{"id":"181","en":"Pack of Wonders","rar":"Uncommon","dom":"혼돈","p":2.19,"img":"img/rift/181.webp","ban":false},{"id":"182","en":"Scrapheap","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/182.webp","ban":false},{"id":"183","en":"Stacked Deck","rar":"Uncommon","dom":"혼돈","p":2.19,"img":"img/rift/183.webp","ban":false},{"id":"184","en":"The Syren","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/184.webp","ban":false},{"id":"185","en":"Traveling Merchant","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/185.webp","ban":false},{"id":"186","en":"Treasure Trove","rar":"Uncommon","dom":"혼돈","p":1.99,"img":"img/rift/186.webp","ban":false},{"id":"187","en":"Whirlwind","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/187.webp","ban":false},{"id":"188","en":"Zaunite Bouncer","rar":"Uncommon","dom":"혼돈","p":0.4,"img":"img/rift/188.webp","ban":false},{"id":"189","en":"Kayn, Unleashed","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/189.webp","ban":false},{"id":"190","en":"Kog'Maw, Caustic","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/190.webp","ban":false},{"id":"191","en":"Maddened Marauder","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/191.webp","ban":false},{"id":"192","en":"Mindsplitter","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/192.webp","ban":false},{"id":"193","en":"Miss Fortune, Buccaneer","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/193.webp","ban":false},{"id":"194","en":"Nocturne, Horrifying","rar":"Rare","dom":"혼돈","p":3.79,"img":"img/rift/194.webp","ban":false},{"id":"195","en":"Rhasa the Sunderer","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/195.webp","ban":false},{"id":"196","en":"Soulgorger","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/196.webp","ban":false},{"id":"197","en":"Teemo, Scout","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/197.webp","ban":false},{"id":"198","en":"The Harrowing","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/198.webp","ban":false},{"id":"199","en":"Tideturner","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/199.webp","ban":false},{"id":"200","en":"Twisted Fate, Gambler","rar":"Rare","dom":"혼돈","p":0.4,"img":"img/rift/200.webp","ban":false},{"id":"201","en":"Invert Timelines","rar":"Epic","dom":"혼돈","p":13.49,"img":"img/rift/201.webp","ban":false},{"id":"202","en":"Jinx, Rebel","rar":"Epic","dom":"혼돈","p":2.59,"img":"img/rift/202.webp","ban":false},{"id":"203","en":"Possession","rar":"Epic","dom":"혼돈","p":2.59,"img":"img/rift/203.webp","ban":false},{"id":"204","en":"Seal of Discord","rar":"Epic","dom":"혼돈","p":13.8,"img":"img/rift/204.webp","ban":false},{"id":"205","en":"Yasuo, Windrider","rar":"Epic","dom":"혼돈","p":1.99,"img":"img/rift/205.webp","ban":false},{"id":"206","en":"Back to Back","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/206.webp","ban":false},{"id":"207","en":"Call to Glory","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/207.webp","ban":false},{"id":"208","en":"Cruel Patron","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/208.webp","ban":false},{"id":"209","en":"Cull the Weak","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/209.webp","ban":false},{"id":"210","en":"Daring Poro","rar":"Common","dom":"질서","p":1.49,"img":"img/rift/210.webp","ban":false},{"id":"211","en":"Faithful Manufactor","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/211.webp","ban":false},{"id":"212","en":"Forge of the Future","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/212.webp","ban":false},{"id":"213","en":"Hidden Blade","rar":"Common","dom":"질서","p":1.99,"img":"img/rift/213.webp","ban":false},{"id":"214","en":"Order Rune","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/214.webp","ban":false},{"id":"215","en":"Petty Officer","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/215.webp","ban":false},{"id":"216","en":"Soaring Scout","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/216.webp","ban":false},{"id":"217","en":"Trifarian Gloryseeker","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/217.webp","ban":false},{"id":"218","en":"Vanguard Captain","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/218.webp","ban":false},{"id":"219","en":"Vanguard Sergeant","rar":"Common","dom":"질서","p":0.4,"img":"img/rift/219.webp","ban":false},{"id":"220","en":"Facebreaker","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/220.webp","ban":false},{"id":"221","en":"Imperial Decree","rar":"Uncommon","dom":"질서","p":2.39,"img":"img/rift/221.webp","ban":false},{"id":"222","en":"Noxian Drummer","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/222.webp","ban":false},{"id":"223","en":"Peak Guardian","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/223.webp","ban":false},{"id":"224","en":"Salvage","rar":"Uncommon","dom":"질서","p":5.29,"img":"img/rift/224.webp","ban":false},{"id":"225","en":"Solari Chief","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/225.webp","ban":false},{"id":"226","en":"Spectral Matron","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/226.webp","ban":false},{"id":"227","en":"Symbol of the Solari","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/227.webp","ban":false},{"id":"228","en":"Vanguard Helm","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/228.webp","ban":false},{"id":"229","en":"Vengeance","rar":"Uncommon","dom":"질서","p":0.4,"img":"img/rift/229.webp","ban":false},{"id":"230","en":"Albus Ferros","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/230.webp","ban":false},{"id":"231","en":"Commander Ledros","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/231.webp","ban":false},{"id":"232","en":"Fiora, Victorious","rar":"Rare","dom":"질서","p":1.99,"img":"img/rift/232.webp","ban":false},{"id":"233","en":"Grand Strategem","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/233.webp","ban":false},{"id":"234","en":"Harnessed Dragon","rar":"Rare","dom":"질서","p":1.99,"img":"img/rift/234.webp","ban":false},{"id":"235","en":"Karma, Channeler","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/235.webp","ban":false},{"id":"236","en":"Karthus, Eternal","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/236.webp","ban":false},{"id":"237","en":"King's Edict","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/237.webp","ban":false},{"id":"238","en":"Leona, Determined","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/238.webp","ban":false},{"id":"239","en":"Machine Evangel","rar":"Rare","dom":"질서","p":1.0,"img":"img/rift/239.webp","ban":false},{"id":"240","en":"Sett, Kingpin","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/240.webp","ban":false},{"id":"241","en":"Shen, Kinkou","rar":"Rare","dom":"질서","p":0.4,"img":"img/rift/241.webp","ban":false},{"id":"242","en":"Baited Hook","rar":"Epic","dom":"질서","p":6.9,"img":"img/rift/242.webp","ban":true},{"id":"243","en":"Darius, Executioner","rar":"Epic","dom":"질서","p":1.99,"img":"img/rift/243.webp","ban":false},{"id":"244","en":"Divine Judgment","rar":"Epic","dom":"질서","p":2.79,"img":"img/rift/244.webp","ban":false},{"id":"245","en":"Seal of Unity","rar":"Epic","dom":"질서","p":13.19,"img":"img/rift/245.webp","ban":false},{"id":"246","en":"Viktor, Leader","rar":"Epic","dom":"질서","p":2.59,"img":"img/rift/246.webp","ban":false},{"id":"247","en":"Daughter of the Void","rar":"Rare","dom":"분노 / 정신","p":0.4,"img":"img/rift/247.webp","ban":false},{"id":"248","en":"Icathian Rain","rar":"Epic","dom":"분노 / 정신","p":5.19,"img":"img/rift/248.webp","ban":false},{"id":"249","en":"Relentless Storm","rar":"Rare","dom":"분노 / 육체","p":0.4,"img":"img/rift/249.webp","ban":false},{"id":"250","en":"Stormbringer","rar":"Epic","dom":"분노 / 육체","p":2.59,"img":"img/rift/250.webp","ban":false},{"id":"251","en":"Loose Cannon","rar":"Rare","dom":"분노 / 혼돈","p":0.4,"img":"img/rift/251.webp","ban":false},{"id":"252","en":"Super Mega Death Rocket!","rar":"Epic","dom":"분노 / 혼돈","p":4.99,"img":"img/rift/252.webp","ban":false},{"id":"253","en":"Hand of Noxus","rar":"Rare","dom":"분노 / 질서","p":0.4,"img":"img/rift/253.webp","ban":false},{"id":"254","en":"Noxian Guillotine","rar":"Epic","dom":"분노 / 질서","p":1.99,"img":"img/rift/254.webp","ban":false},{"id":"255","en":"Nine-Tailed Fox","rar":"Rare","dom":"평온 / 정신","p":0.4,"img":"img/rift/255.webp","ban":false},{"id":"256","en":"Fox-Fire","rar":"Epic","dom":"평온 / 정신","p":2.59,"img":"img/rift/256.webp","ban":false},{"id":"257","en":"Blind Monk","rar":"Rare","dom":"평온 / 육체","p":0.4,"img":"img/rift/257.webp","ban":false},{"id":"258","en":"Dragon's Rage","rar":"Epic","dom":"평온 / 육체","p":1.99,"img":"img/rift/258.webp","ban":false},{"id":"259","en":"Unforgiven","rar":"Rare","dom":"평온 / 혼돈","p":0.4,"img":"img/rift/259.webp","ban":false},{"id":"260","en":"Last Breath","rar":"Epic","dom":"평온 / 혼돈","p":8.29,"img":"img/rift/260.webp","ban":false},{"id":"261","en":"Radiant Dawn","rar":"Rare","dom":"평온 / 질서","p":0.4,"img":"img/rift/261.webp","ban":false},{"id":"262","en":"Zenith Blade","rar":"Epic","dom":"평온 / 질서","p":4.09,"img":"img/rift/262.webp","ban":false},{"id":"263","en":"Swift Scout","rar":"Rare","dom":"정신 / 혼돈","p":0.4,"img":"img/rift/263.webp","ban":false},{"id":"264","en":"Guerilla Warfare","rar":"Epic","dom":"정신 / 혼돈","p":4.09,"img":"img/rift/264.webp","ban":false},{"id":"265","en":"Herald of the Arcane","rar":"Rare","dom":"정신 / 질서","p":0.4,"img":"img/rift/265.webp","ban":false},{"id":"266","en":"Siphon Power","rar":"Epic","dom":"정신 / 질서","p":1.99,"img":"img/rift/266.webp","ban":false},{"id":"267","en":"Bounty Hunter","rar":"Rare","dom":"육체 / 혼돈","p":0.4,"img":"img/rift/267.webp","ban":false},{"id":"268","en":"Bullet Time","rar":"Epic","dom":"육체 / 혼돈","p":2.59,"img":"img/rift/268.webp","ban":false},{"id":"269","en":"The Boss","rar":"Rare","dom":"육체 / 질서","p":0.4,"img":"img/rift/269.webp","ban":false},{"id":"270","en":"Showstopper","rar":"Epic","dom":"육체 / 질서","p":8.0,"img":"img/rift/270.webp","ban":false},{"id":"271","en":"Recruit (DE)","rar":"Common","dom":"무속성","p":0.4,"img":"img/rift/271.webp","ban":false},{"id":"272","en":"Recruit (NX)","rar":"Common","dom":"무속성","p":0.4,"img":"img/rift/272.webp","ban":false},{"id":"273","en":"Recruit (ZN)","rar":"Common","dom":"무속성","p":0.4,"img":"img/rift/273.webp","ban":false},{"id":"274","en":"Sprite","rar":"Common","dom":"무속성","p":0.4,"img":"img/rift/274.webp","ban":false},{"id":"275","en":"Altar to Unity","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/275.webp","ban":false},{"id":"276","en":"Aspirant's Climb","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/276.webp","ban":false},{"id":"277","en":"Back-Alley Bar","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/277.webp","ban":false},{"id":"278","en":"Bandle Tree","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/278.webp","ban":false},{"id":"279","en":"Fortified Position","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/279.webp","ban":false},{"id":"280","en":"Grove of the God-Willow","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/280.webp","ban":false},{"id":"281","en":"Hallowed Tomb","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/281.webp","ban":false},{"id":"282","en":"Monastery of Hirana","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/282.webp","ban":false},{"id":"283","en":"Navori Fighting Pit","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/283.webp","ban":false},{"id":"284","en":"Obelisk of Power","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/284.webp","ban":false},{"id":"285","en":"Reaver's Row","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/285.webp","ban":false},{"id":"286","en":"Reckoner's Arena","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/286.webp","ban":false},{"id":"287","en":"Sigil of the Storm","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/287.webp","ban":false},{"id":"288","en":"Startipped Peak","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/288.webp","ban":false},{"id":"289","en":"Targon's Peak","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/289.webp","ban":false},{"id":"290","en":"The Arena's Greatest","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/290.webp","ban":false},{"id":"291","en":"The Candlelit Sanctum","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/291.webp","ban":false},{"id":"292","en":"The Dreaming Tree","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/292.webp","ban":false},{"id":"293","en":"The Grand Plaza","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/293.webp","ban":false},{"id":"294","en":"Trifarian War Camp","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/294.webp","ban":false},{"id":"295","en":"Vilemaw's Lair","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/295.webp","ban":false},{"id":"296","en":"Void Gate","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/296.webp","ban":false},{"id":"297","en":"Windswept Hillock","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/297.webp","ban":false},{"id":"298","en":"Zaun Warrens","rar":"Uncommon","dom":"무속성","p":0.4,"img":"img/rift/298.webp","ban":false},{"id":"007a","en":"Fury Rune","rar":"Showcase","dom":"분노","p":7.79,"img":"img/rift/007a.webp","ban":false},{"id":"027a","en":"Darius, Trifarian","rar":"Showcase","dom":"분노","p":7.79,"img":"img/rift/027a.webp","ban":false},{"id":"030a","en":"Jinx, Demolitionist","rar":"Showcase","dom":"분노","p":4.89,"img":"img/rift/030a.webp","ban":false},{"id":"039a","en":"Kai'Sa, Survivor","rar":"Showcase","dom":"분노","p":49.0,"img":"img/rift/039a.webp","ban":false},{"id":"041a","en":"Volibear, Furious","rar":"Showcase","dom":"분노","p":4.69,"img":"img/rift/041a.webp","ban":false},{"id":"066a","en":"Ahri, Alluring","rar":"Showcase","dom":"평온","p":5.69,"img":"img/rift/066a.webp","ban":false},{"id":"079a","en":"Leona, Zealot","rar":"Showcase","dom":"평온","p":7.49,"img":"img/rift/079a.webp","ban":false},{"id":"089a","en":"Mind Rune","rar":"Showcase","dom":"정신","p":12.99,"img":"img/rift/089a.webp","ban":false},{"id":"112a","en":"Kai'Sa, Evolutionary","rar":"Showcase","dom":"정신","p":4.19,"img":"img/rift/112a.webp","ban":false},{"id":"117a","en":"Viktor, Innovator","rar":"Showcase","dom":"정신","p":4.09,"img":"img/rift/117a.webp","ban":false},{"id":"119a","en":"Ahri, Inquisitive","rar":"Showcase","dom":"정신","p":8.99,"img":"img/rift/119a.webp","ban":false},{"id":"126a","en":"Body Rune","rar":"Showcase","dom":"육체","p":7.79,"img":"img/rift/126a.webp","ban":false},{"id":"151a","en":"Lee Sin, Centered","rar":"Showcase","dom":"육체","p":8.29,"img":"img/rift/151a.webp","ban":false},{"id":"158a","en":"Volibear, Imposing","rar":"Showcase","dom":"육체","p":3.09,"img":"img/rift/158a.webp","ban":false},{"id":"162a","en":"Miss Fortune, Captain","rar":"Showcase","dom":"육체","p":13.49,"img":"img/rift/162a.webp","ban":false},{"id":"164a","en":"Sett, Brawler","rar":"Showcase","dom":"육체","p":8.39,"img":"img/rift/164a.webp","ban":false},{"id":"197a","en":"Teemo, Scout","rar":"Showcase","dom":"혼돈","p":9.39,"img":"img/rift/197a.webp","ban":false},{"id":"202a","en":"Jinx, Rebel","rar":"Showcase","dom":"혼돈","p":5.89,"img":"img/rift/202a.webp","ban":false},{"id":"205a","en":"Yasuo, Windrider","rar":"Showcase","dom":"혼돈","p":10.59,"img":"img/rift/205a.webp","ban":false},{"id":"214a","en":"Order Rune","rar":"Showcase","dom":"질서","p":5.39,"img":"img/rift/214a.webp","ban":false},{"id":"238a","en":"Leona, Determined","rar":"Showcase","dom":"질서","p":3.09,"img":"img/rift/238a.webp","ban":false},{"id":"240a","en":"Sett, Kingpin","rar":"Showcase","dom":"질서","p":10.59,"img":"img/rift/240a.webp","ban":false},{"id":"246a","en":"Viktor, Leader","rar":"Showcase","dom":"질서","p":8.99,"img":"img/rift/246a.webp","ban":false},{"id":"299","en":"Daughter of the Void","rar":"Overnumber","dom":"분노 / 정신","p":100.0,"img":null,"ban":false},{"id":"305","en":"Unforgiven","rar":"Overnumber","dom":"평온 / 혼돈","p":40.0,"img":null,"ban":false},{"id":"306","en":"Radiant Dawn","rar":"Overnumber","dom":"평온 / 질서","p":47.0,"img":null,"ban":false},{"id":"309","en":"Bounty Hunter","rar":"Overnumber","dom":"육체 / 혼돈","p":89.0,"img":null,"ban":false}];
+const POKE = [{"id":"m-magikarp","name":"Magikarp — Classic Collection AR","num":"165/103","sub":"M6a · Art Rare holo","grp":"core","price":39.99,"tag":"Pokémon","img":"img/poke/a02_magikarp_165.jpg"},{"id":"m-mew","name":"Mew ex SAR","num":"129/103","sub":"M6a · Special Art Rare","grp":"core","price":45.99,"tag":"Pokémon","img":"img/poke/a03_mewex_129.jpg"},{"id":"m-gengar","name":"Gengar ex SAR","num":"131/103","sub":"M6a · Special Art Rare","grp":"core","price":26.99,"tag":"Pokémon","img":"img/poke/a04_gengarex_131.jpg"},{"id":"m-pikazek","name":"Pikachu & Zekrom GX","num":"160/103","sub":"M6a · Tag Team holo","grp":"core","price":20.99,"tag":"Pokémon","img":"img/poke/a05_pikachu_zekrom_160.jpg"},{"id":"m-lycanroc","name":"Lycanroc AR","num":"113/103","sub":"M6a · Art Rare holo","grp":"core","price":2.99,"tag":"Pokémon","img":"img/poke/a16_lycanroc_113.jpg"},{"id":"m-pikaset","name":"Pikachu — Complete 30-Card Set","num":"017–046/103","sub":"M6a · all 30 Pikachu cards","grp":"set","price":79.99,"tag":"Set","img":"img/poke/pika_017.jpg"},{"id":"m-energy","name":"Holo Basic Energy — 8-Card Set","num":"8 cards","sub":"M6a · all 8 basic energies","grp":"set","price":11.99,"tag":"Set","img":"img/poke/ene_169.jpg"},{"id":"m-p017","name":"Pikachu 017/103","num":"017/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon","img":"img/poke/pika_017.jpg"},{"id":"m-p018","name":"Pikachu 018/103","num":"018/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p019","name":"Pikachu 019/103","num":"019/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon","img":"img/poke/pika_019.jpg"},{"id":"m-p020","name":"Pikachu 020/103","num":"020/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p022","name":"Pikachu 022/103","num":"022/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p024","name":"Pikachu 024/103","num":"024/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p025","name":"Pikachu 025/103","num":"025/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p026","name":"Pikachu 026/103","num":"026/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":4.49,"tag":"Pokémon","img":"img/poke/pika_026.jpg"},{"id":"m-p027","name":"Pikachu 027/103","num":"027/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p028","name":"Pikachu 028/103","num":"028/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p029","name":"Pikachu 029/103","num":"029/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p032","name":"Pikachu 032/103","num":"032/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p033","name":"Pikachu 033/103","num":"033/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p034","name":"Pikachu 034/103","num":"034/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":3.99,"tag":"Pokémon","img":"img/poke/pika_034.jpg"},{"id":"m-p035","name":"Pikachu 035/103","num":"035/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p036","name":"Pikachu 036/103","num":"036/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p037","name":"Pikachu 037/103","num":"037/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p038","name":"Pikachu 038/103","num":"038/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p039","name":"Pikachu 039/103","num":"039/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p041","name":"Pikachu 041/103","num":"041/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon","img":"img/poke/pika_041.jpg"},{"id":"m-p044","name":"Pikachu 044/103","num":"044/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p045","name":"Pikachu 045/103","num":"045/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon"},{"id":"m-p046","name":"Pikachu 046/103","num":"046/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":1.99,"tag":"Pokémon","img":"img/poke/pika_046.jpg"},{"id":"m-p047","name":"Pikachu ex 047/103","num":"047/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":9.99,"tag":"Pokémon","img":"img/poke/pika_047.jpg"},{"id":"m-p048","name":"Pikachu ex 048/103","num":"048/103","sub":"M6a · Pikachu line","grp":"Pikachu","price":4.49,"tag":"Pokémon","img":"img/poke/pika_048.jpg"},{"id":"m-a104","name":"Alolan Exeggutor AR","num":"104/103","sub":"M6a · Art Rare holo","grp":"AR","price":2.99,"tag":"Pokémon"},{"id":"m-a105","name":"Moltres AR","num":"105/103","sub":"M6a · Art Rare holo","grp":"AR","price":5.99,"tag":"Pokémon","img":"img/poke/ar_105.jpg"},{"id":"m-a106","name":"Lapras AR","num":"106/103","sub":"M6a · Art Rare holo","grp":"AR","price":5.99,"tag":"Pokémon"},{"id":"m-a107","name":"Articuno AR","num":"107/103","sub":"M6a · Art Rare holo","grp":"AR","price":5.99,"tag":"Pokémon","img":"img/poke/ar_107.jpg"},{"id":"m-a108","name":"Zapdos AR","num":"108/103","sub":"M6a · Art Rare holo","grp":"AR","price":5.99,"tag":"Pokémon"},{"id":"m-a109","name":"Toxtricity AR","num":"109/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.49,"tag":"Pokémon"},{"id":"m-a110","name":"Morpeko AR","num":"110/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.49,"tag":"Pokémon"},{"id":"m-a111","name":"Drifloon AR","num":"111/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.99,"tag":"Pokémon"},{"id":"m-a112","name":"Chandelure AR","num":"112/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.99,"tag":"Pokémon"},{"id":"m-a114","name":"Nidorina AR","num":"114/103","sub":"M6a · Art Rare holo","grp":"AR","price":2.99,"tag":"Pokémon"},{"id":"m-a115","name":"Alolan Meowth AR","num":"115/103","sub":"M6a · Art Rare holo","grp":"AR","price":4.49,"tag":"Pokémon"},{"id":"m-a116","name":"Scraggy AR","num":"116/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.99,"tag":"Pokémon"},{"id":"m-a117","name":"Galarian Meowth AR","num":"117/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.49,"tag":"Pokémon"},{"id":"m-a118","name":"Gholdengo AR","num":"118/103","sub":"M6a · Art Rare holo","grp":"AR","price":3.99,"tag":"Pokémon"},{"id":"m-a119","name":"Kommo-o AR","num":"119/103","sub":"M6a · Art Rare holo","grp":"AR","price":2.99,"tag":"Pokémon"},{"id":"m-a120","name":"Meowth AR","num":"120/103","sub":"M6a · Art Rare holo","grp":"AR","price":4.49,"tag":"Pokémon"},{"id":"m-a121","name":"Ditto AR","num":"121/103","sub":"M6a · Art Rare holo","grp":"AR","price":6.99,"tag":"Pokémon","img":"img/poke/ar_121.jpg"},{"id":"m-a122","name":"Hisuian Zorua AR","num":"122/103","sub":"M6a · Art Rare holo","grp":"AR","price":5.49,"tag":"Pokémon","img":"img/poke/ar_122.jpg"}];
+
+const RAR_ORDER = {Overnumber:0, Showcase:1, Epic:2, Rare:3, Uncommon:4, Common:5};
+const BANNED = new Set(['026','077','160','194','195','242']);
+function item(s){
+  return {
+    key:(s.src||'rift')+':'+s.id,
+    kind:s.src||'rift', grp:s.grp||'rift',
+    id:s.id, name:s.name, num:s.num, sub:s.sub, tag:s.tag, tagCls:s.tagCls||'',
+    price:s.price, img:s.img, ban:!!s.ban
+  };
+}
+const CAT = []
+  .concat(RIFT.map(s=>item({src:'rift', id:s.id, name:s.en, num:'OGN-'+s.id+'/298',
+      sub:[s.rar, s.dom].filter(Boolean).join(' · '), tag:s.rar, tagCls:'r-'+s.rar,
+      price:s.p, img:s.img, ban:s.ban})))
+  .concat(POKE.map(s=>item({src:'poke', id:s.id, name:s.name, num:s.num, sub:s.sub,
+      tag:s.tag||'Pokémon', tagCls:'r-Pokemon', price:s.price, img:s.img, grp:s.grp})));
+
+function rank(c){
+  if(c.kind==='poke') return c.grp==='core'?0:(c.grp==='set'?1:6);
+  const r=RAR_ORDER[c.tag];
+  return 2+(r===undefined?6:r);
+}
+
+/* ===== state ===== */
+const LS='kcard_cart_v1';
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem(LS)||'{}') || {}; }catch(e){ cart = {}; }
+let tab='all', query='', sort='def', filter='all';
+const byKey={}; CAT.forEach(c=>byKey[c.key]=c);
+Object.keys(cart).forEach(k=>{ if(!byKey[k]) delete cart[k]; });
+
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Number(n||0).toFixed(2);
+
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(cart)); }catch(e){} }
+
+function filtersFor(){
+  if(tab==='rift') return [['all','All rarities'],['Showcase','Showcase'],['Overnumber','Overnumber'],['Epic','Epic'],['Rare','Rare'],['Uncommon','Uncommon'],['Common','Common']];
+  if(tab==='poke') return [['all','All Pokémon'],['core','Top singles'],['set','Sets'],['AR','AR singles'],['Pikachu','Pikachu cards']];
+  return [['all','All cards'],['Riftbound','Riftbound'],['Pokémon','Pokémon 30th']];
+}
+
+function visible(){
+  let list=CAT.filter(c=>{
+    if(tab==='rift' && c.kind!=='rift') return false;
+    if(tab==='poke' && c.kind!=='poke') return false;
+    if(filter!=='all'){
+      if(filter==='Riftbound'){ if(c.kind!=='rift') return false; }
+      else if(filter==='Pokémon'){ if(c.kind!=='poke') return false; }
+      else if(['core','set','AR','Pikachu'].indexOf(filter)>-1){ if(c.kind!=='poke'||c.grp!==filter) return false; }
+      else if(c.tag!==filter) return false;
+    }
+    if(query){
+      const q=query.toLowerCase();
+      const hay=(c.name+' '+c.num+' '+c.sub+' '+c.tag+' '+(c.ko||'')).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  if(sort==='lo') list.sort((a,b)=>a.price-b.price);
+  else if(sort==='hi') list.sort((a,b)=>b.price-a.price);
+  else if(sort==='az') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>rank(a)-rank(b) || (a.kind===b.kind && a.kind==='rift'
+      ? a.id.localeCompare(b.id,undefined,{numeric:true})
+      : (b.price-a.price)));
+  return list;
+}
+
+function render(){
+  const f=$('#filters');
+  f.innerHTML=filtersFor().map(([v,l])=>`<button class="fchip" data-f="${v}" aria-pressed="${filter===v}">${l}</button>`).join('');
+  const list=visible();
+  $('#count').textContent=list.length+' of '+CAT.length+' cards';
+  $('#grid').innerHTML=list.map(c=>`
+    <article class="card" data-key="${c.key}">
+      <div class="thumb">
+        ${c.img?`<img src="${c.img}" alt="${esc(c.name)}" loading="lazy">`:`<div class="ph">${esc(c.num.split('-').pop().replace('/298','').slice(0,3))}</div>`}
+        <span class="tag ${c.tagCls}">${esc(c.tag)}</span>
+      </div>
+      <div class="body">
+        <div class="name">${esc(c.name)}</div>
+        <div class="sub"><span class="num">${esc(c.num)}</span>${c.ban?'<span class="ban">BANNED</span>':''}</div>
+        <div class="sub">${esc(c.sub||'')}</div>
+        <div class="row">
+          <span class="price">${money(c.price)}</span>
+          <button class="add" data-add="${c.key}">Add</button>
+        </div>
+      </div>
+    </article>`).join('');
+  $('#none').style.display=list.length?'none':'block';
+  $('#none').innerHTML='No cards match that search. Try a card number (e.g. <b>029</b>) or ask us — we may have it unlisted.';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ===== cart ===== */
+function cartList(){
+  return Object.keys(cart).map(k=>({c:byKey[k], q:cart[k]})).filter(x=>x.c&&x.q>0);
+}
+function counts(){
+  const l=cartList();
+  return {n:l.reduce((s,x)=>s+x.q,0), sub:l.reduce((s,x)=>s+x.q*x.c.price,0)};
+}
+function ship(){
+  const {n}=counts();
+  const base=$('#dest').value==='us'?8.99:9.49;
+  return n?base+0.25*(n-1):0;
+}
+function paintCart(){
+  const l=cartList();
+  $('#cartN').textContent=counts().n;
+  if(!l.length){
+    $('#items').innerHTML='<div class="empty">Your cart is empty.<br>Add cards on the left — any quantity is fine.</div>';
+  }else{
+    $('#items').innerHTML=l.map(({c,q})=>`
+      <div class="ci" data-k="${c.key}">
+        ${c.img?`<img src="${c.img}" alt="">`:'<img alt="">'}
+        <div>
+          <div class="nm">${esc(c.name)}</div>
+          <div class="mt">${esc(c.num)} · ${money(c.price)} ea</div>
+          <div class="qty" style="margin-top:6px">
+            <button data-dec="${c.key}" aria-label="Less">−</button><span>${q}</span><button data-inc="${c.key}" aria-label="More">+</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="lp">${money(c.price*q)}</div>
+          <button class="rm" data-rm="${c.key}">remove</button>
+        </div>
+      </div>`).join('');
+  }
+  const {n,sub}=counts(), s=ship();
+  $('#subV').textContent=money(sub);
+  $('#shipL').textContent='Shipping ('+n+' card'+(n===1?'':'s')+')';
+  $('#shipV').textContent=money(s);
+  $('#totV').textContent=money(sub+s);
+  ['#btnForm','#btnMail','#btnDM'].forEach(id=>{ $(id).disabled=!l.length; });
+  save();
+}
+function add(k,q){
+  cart[k]=(cart[k]||0)+q;
+  paintCart();
+  toast(byKey[k].name+' added to cart');
+}
+
+/* ===== order text ===== */
+function orderText(){
+  const l=cartList(), {n,sub}=counts(), s=ship(), tot=sub+s;
+  const dest=$('#dest').value==='us'?'United States':'International';
+  const lines=l.map(x=>`${x.q}x ${x.c.name} (${x.c.num}) — ${money(x.c.price)} ea = ${money(x.q*x.c.price)}`);
+  return {
+    lines, n, sub, s, tot, dest,
+    form:`ORDER — K-Card Proxy\n${lines.join('\n')}\n\nSubtotal: ${money(sub)}\nShipping: ${money(s)} (${dest}, K-Packet)\nTOTAL: ${money(tot)}\nPayment: PayPal Goods & Services`,
+    short:`${n} card${n===1?'':'s'} · total ${money(tot)} (incl. shipping ${money(s)})`
+  };
+}
+
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScDqEgJR93nqV7XjhAwQBcb8vOpA29uySrIMTvjxLX8UmYbiw/viewform';
+const E_DETAILS='entry.1290970232';   /* Item Name / Card Details */
+const E_NOTES='entry.550403';         /* Additional notes / budget */
+const EMAIL='ourinon00@gmail.com';
+
+$('#btnForm').addEventListener('click',()=>{
+  const t=orderText();
+  const details=t.form;
+  const notes=`Subtotal ${money(t.sub)} + shipping ${money(t.s)} (${t.dest}, K-Packet) = TOTAL ${money(t.tot)}. Please send a PayPal G&S invoice.`;
+  const url=FORM+'?usp=pp_url&'+E_DETAILS+'='+encodeURIComponent(details)+'&'+E_NOTES+'='+encodeURIComponent(notes);
+  window.open(url,'_blank','noopener');
+});
+
+$('#btnMail').addEventListener('click',()=>{
+  const t=orderText();
+  const body=t.form+`\n\nShip to (name / address / postal code):\n\nPreferred shipping: K-Packet (standard tracked)${''}\n\nAdditional notes:\n`;
+  const href='mailto:'+EMAIL+'?subject='+encodeURIComponent('K-Card Proxy order — '+t.n+' cards ('+money(t.tot)+' incl. shipping)')+'&body='+encodeURIComponent(body);
+  window.location.href=href;
+});
+
+$('#btnDM').addEventListener('click',()=>{
+  const t=orderText();
+  const body=t.form+'\n\nPlease reply with availability + PayPal G&S invoice.';
+  const done=()=>{ window.open('https://x.com/KCardProxy','_blank','noopener'); toast('Order copied — paste it in the DM to @KCardProxy'); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(body).then(done).catch(()=>{ fallbackCopy(body); done(); });
+  }else{ fallbackCopy(body); done(); }
+});
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
+/* ===== ui events ===== */
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');
+  if(b){ add(b.getAttribute('data-add'),1); }
+});
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]'); if(!b) return;
+  filter=b.getAttribute('data-f'); render();
+});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  tab=t.getAttribute('data-tab'); filter='all';
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+  render();
+}));
+$('#q').addEventListener('input',e=>{ query=e.target.value.trim(); render(); });
+$('#sort').addEventListener('change',e=>{ sort=e.target.value; render(); });
+$('#dest').addEventListener('change',paintCart);
+
+$('#cartOpen').addEventListener('click',()=>openCart(true));
+$('#cartClose').addEventListener('click',()=>openCart(false));
+$('#ov').addEventListener('click',()=>openCart(false));
+function openCart(on){ $('#drawer').classList.toggle('on',on); $('#ov').classList.toggle('on',on); }
+
+$('#items').addEventListener('click',e=>{
+  const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]'), rm=e.target.closest('[data-rm]');
+  if(inc){ const k=inc.getAttribute('data-inc'); cart[k]=Math.min(99,(cart[k]||0)+1); paintCart(); }
+  if(dec){ const k=dec.getAttribute('data-dec'); cart[k]=(cart[k]||0)-1; if(cart[k]<=0) delete cart[k]; paintCart(); }
+  if(rm){ delete cart[rm.getAttribute('data-rm')]; paintCart(); }
+});
+
+let toastT=null;
+function toast(m){
+  const el=$('#toast'); el.textContent=m; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2200);
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') openCart(false); });
+
+render(); paintCart();
+</script>
+</body>
+</html>
