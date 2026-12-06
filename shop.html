@@ -36,6 +36,9 @@
   /* ---------- header ---------- */
   header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
     background:rgba(8,10,17,.82);border-bottom:1px solid var(--line2)}
+  .dutybar{background:linear-gradient(90deg,#33230a,#3f2b0e);border-bottom:1px solid #57401a}
+  .dutybar .wrap{padding:7px 18px;text-align:center;font-size:12px;font-weight:600;color:#f0cf8d;line-height:1.45}
+  .dutybar b{color:#ffe9bd;font-weight:800}
   .bar{display:flex;align-items:center;gap:14px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
   .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
@@ -166,6 +169,9 @@
   .obut.ghost{background:var(--panel2);border-color:var(--line);color:var(--txt)}
   .obut.ghost:hover{border-color:var(--gold2)}
   .obut:disabled{opacity:.45;cursor:not-allowed}
+  .dutynote{margin:8px 0 2px;padding:8px 10px;border:1px solid #57401a;border-radius:9px;
+    background:rgba(63,43,14,.45);color:#f0cf8d;font-size:11.5px;font-weight:600;line-height:1.45}
+  .dutynote b{color:#ffe9bd}
   .fine{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.5}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
     background:#1b2436;border:1px solid #33405c;color:var(--txt);padding:11px 16px;border-radius:11px;
@@ -184,6 +190,7 @@
 <body>
 
 <header class="top">
+  <div class="dutybar"><div class="wrap">US orders: <b>+12.5% DDP duty + $1.04 handling</b> added to your total (non-US: duty-free at checkout)</div></div>
   <div class="wrap bar">
     <div class="brand">
       <span class="logo">◆</span>
@@ -206,6 +213,7 @@
       <span class="chip"><b>K-Packet</b> tracked · US $8.99</span>
       <span class="chip"><b>+$0.25</b> per extra card</span>
       <span class="chip"><b>EMS / DHL</b> on request</span>
+      <span class="chip" style="border-color:#57401a;color:#ffe9bd"><b>US orders</b> +12.5% duty + $1.04 handling</span>
     </div>
   </div>
 </section>
@@ -231,7 +239,7 @@
   <div class="filters" id="filters"></div>
   <div class="meta">
     <span id="count"></span>
-    <span>Prices in USD · shipping added at order</span>
+    <span>Prices in USD · shipping + duty added in cart · US orders +12.5% DDP duty + $1.04 handling</span>
   </div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="none" style="display:none"></div>
@@ -243,7 +251,10 @@
       <div class="kv"><span>K-Packet — United States</span><b>$8.99 + $0.25 / extra card</b></div>
       <div class="kv"><span>K-Packet — International</span><b>$9.49 + $0.25 / extra card</b></div>
       <div class="kv"><span>EMS / DHL express</span><b>Quoted per order</b></div>
+      <div class="kv"><span>US orders — DDP duty</span><b>+12.5% + $1.04 handling (in cart total)</b></div>
+      <div class="kv"><span>Non-US orders</span><b>Duty-free at checkout</b></div>
       <p style="margin-top:10px">All shipments are tracked and dispatched from Seoul, South Korea. Orders are packed in a sleeve + top-loader + bubble mailer.</p>
+      <p><b>US orders:</b> +12.5% DDP duty + $1.04 handling added to your total in the cart (non-US: duty-free at checkout).</p>
     </div>
     <div class="panel">
       <h3>How ordering works</h3>
@@ -284,19 +295,21 @@
     <div class="shiprow">
       <label for="dest">Ship to</label>
       <select id="dest">
-        <option value="us">United States — K-Packet $8.99</option>
-        <option value="intl">International — K-Packet $9.49</option>
+        <option value="us">United States — +12.5% + $1.04 DDP duty</option>
+        <option value="intl">International (EU/JP/etc.) — $0 duty</option>
       </select>
     </div>
     <div class="tot"><span id="subL">Subtotal</span><b id="subV">$0.00</b></div>
     <div class="tot"><span id="shipL">Shipping (1 card)</span><b id="shipV">$8.99</b></div>
-    <div class="tot big"><span>Total</span><b id="totV">$0.00</b></div>
+    <div class="tot" id="dutyRow"><span id="dutyL">DDP duty + handling</span><b id="dutyV">$0.00</b></div>
+    <div class="tot big"><span id="totL">Total (incl. duty)</span><b id="totV">$0.00</b></div>
+    <div class="dutynote" id="dutyNote">US orders: <b>+12.5% DDP duty + $1.04 handling</b> added to the total (non-US: duty-free at checkout)</div>
     <div class="order">
       <button class="obut primary" id="btnForm">📋 Order via Google Form</button>
       <button class="obut ghost" id="btnMail">✉️ Order via Email</button>
       <button class="obut ghost" id="btnDM">𝕏 Order via X DM</button>
     </div>
-    <div class="fine">PayPal G&amp;S invoice sent after we confirm stock. Exact shipping (EMS/DHL available) is quoted in the invoice — you approve before paying.</div>
+    <div class="fine">PayPal G&amp;S invoice sent after we confirm stock. The cart total already includes US DDP duty (+12.5% + $1.04 handling) and K-Packet shipping — exact shipping for EMS/DHL is quoted in the invoice, and you approve before paying.</div>
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -427,6 +440,11 @@ function ship(){
   const base=$('#dest').value==='us'?8.99:9.49;
   return n?base+0.25*(n-1):0;
 }
+function duty(){
+  const {n,sub}=counts();
+  if(!n || $('#dest').value!=='us') return 0;
+  return Math.round((sub*0.125+1.04)*100)/100;
+}
 function paintCart(){
   const l=cartList();
   $('#cartN').textContent=counts().n;
@@ -449,11 +467,17 @@ function paintCart(){
         </div>
       </div>`).join('');
   }
-  const {n,sub}=counts(), s=ship();
+  const {n,sub}=counts(), s=ship(), d=duty(), us=$('#dest').value==='us';
   $('#subV').textContent=money(sub);
   $('#shipL').textContent='Shipping ('+n+' card'+(n===1?'':'s')+')';
   $('#shipV').textContent=money(s);
-  $('#totV').textContent=money(sub+s);
+  $('#dutyL').textContent=us?'DDP duty + handling (12.5% + $1.04)':'Duty (non-US — duty-free)';
+  $('#dutyV').textContent=money(d);
+  $('#totL').textContent=us?'Total (incl. duty)':'Total';
+  $('#totV').textContent=money(sub+s+d);
+  $('#dutyNote').innerHTML=us
+    ? 'US orders: <b>+12.5% DDP duty + $1.04 handling</b> included in the total above (non-US: duty-free at checkout)'
+    : 'Non-US (EU/JP/etc.): <b>duty-free at checkout</b> — no duty added (US orders: +12.5% DDP duty + $1.04 handling)';
   ['#btnForm','#btnMail','#btnDM'].forEach(id=>{ $(id).disabled=!l.length; });
   save();
 }
@@ -465,13 +489,18 @@ function add(k,q){
 
 /* ===== order text ===== */
 function orderText(){
-  const l=cartList(), {n,sub}=counts(), s=ship(), tot=sub+s;
-  const dest=$('#dest').value==='us'?'United States':'International';
+  const l=cartList(), {n,sub}=counts(), s=ship(), d=duty(), tot=Math.round((sub+s+d)*100)/100;
+  const isUS=$('#dest').value==='us';
+  const dest=isUS?'United States':'International';
   const lines=l.map(x=>`${x.q}x ${x.c.name} (${x.c.num}) — ${money(x.c.price)} ea = ${money(x.q*x.c.price)}`);
+  const dutyWhy=isUS
+    ? 'US DDP — 12.5% of subtotal + $1.04 handling'
+    : 'non-US — duty-free at checkout';
+  const dutyLine=`Duty: ${money(d)} (${dutyWhy})`;
   return {
-    lines, n, sub, s, tot, dest,
-    form:`ORDER — K-Card Proxy\n${lines.join('\n')}\n\nSubtotal: ${money(sub)}\nShipping: ${money(s)} (${dest}, K-Packet)\nTOTAL: ${money(tot)}\nPayment: PayPal Goods & Services`,
-    short:`${n} card${n===1?'':'s'} · total ${money(tot)} (incl. shipping ${money(s)})`
+    lines, n, sub, s, d, tot, dest, duty:dutyLine, dutyWhy,
+    form:`ORDER — K-Card Proxy\n${lines.join('\n')}\n\nSubtotal: ${money(sub)}\nShipping: ${money(s)} (${dest}, K-Packet)\n${dutyLine}\nTOTAL (incl. duty): ${money(tot)}\nPayment: PayPal Goods & Services`,
+    short:`${n} card${n===1?'':'s'} · total ${money(tot)} (incl. shipping ${money(s)}${isUS?` + duty ${money(d)}`:''})`
   };
 }
 
@@ -484,7 +513,7 @@ const EMAIL='ourinon00@gmail.com';
 $('#btnForm').addEventListener('click',()=>{
   const t=orderText();
   const details=t.form;
-  const notes=`Subtotal ${money(t.sub)} + shipping ${money(t.s)} (${t.dest}, K-Packet) = TOTAL ${money(t.tot)}. Please send a PayPal G&S invoice.`;
+  const notes=`Subtotal ${money(t.sub)} + shipping ${money(t.s)} (${t.dest}, K-Packet) + duty ${money(t.d)} (${t.dutyWhy}) = TOTAL ${money(t.tot)}. Please send a PayPal G&S invoice.`;
   const kinds=cartList().map(x=>x.c.kind);
   const cat=kinds.every(k=>k==='rift')?'Riftbound (League of Legends)':(kinds.every(k=>k==='poke')?'Pokémon TCG (Korean)':'Other Korean TCG / Collectibles');
   const url=FORM+'?usp=pp_url&'+E_DETAILS+'='+encodeURIComponent(details)+'&'+E_NOTES+'='+encodeURIComponent(notes)+'&'+E_CAT+'='+encodeURIComponent(cat);
