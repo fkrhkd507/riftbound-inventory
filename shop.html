@@ -472,7 +472,8 @@ $('#btnForm').addEventListener('click',()=>{
   const kinds=cartList().map(x=>x.c.kind);
   const cat=kinds.every(k=>k==='rift')?'Riftbound (League of Legends)':(kinds.every(k=>k==='poke')?'Pokémon TCG (Korean)':'Other Korean TCG / Collectibles');
   const url=FORM+'?usp=pp_url&'+E_DETAILS+'='+encodeURIComponent(details)+'&'+E_NOTES+'='+encodeURIComponent(notes)+'&'+E_CAT+'='+encodeURIComponent(cat);
-  window.open(url,'_blank','noopener');
+  const w=window.open(url,'_blank','noopener');
+  if(!w) location.href=url;
 });
 
 $('#btnMail').addEventListener('click',()=>{
@@ -485,7 +486,7 @@ $('#btnMail').addEventListener('click',()=>{
 $('#btnDM').addEventListener('click',()=>{
   const t=orderText();
   const body=t.form+'\n\nPlease reply with availability + PayPal G&S invoice.';
-  const done=()=>{ window.open('https://x.com/KCardProxy','_blank','noopener'); toast('Order copied — paste it in the DM to @KCardProxy'); };
+  const done=()=>{ const w=window.open('https://x.com/KCardProxy','_blank','noopener'); if(!w) location.href='https://x.com/KCardProxy'; toast('Order copied — paste it in the DM to @KCardProxy'); };
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(body).then(done).catch(()=>{ fallbackCopy(body); done(); });
   }else{ fallbackCopy(body); done(); }
