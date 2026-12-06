@@ -339,7 +339,7 @@ const byKey={}; CAT.forEach(c=>byKey[c.key]=c);
 Object.keys(cart).forEach(k=>{ if(!byKey[k]) delete cart[k]; });
 
 const $=s=>document.querySelector(s);
-const money=n=>'$'+Number(n||0).toFixed(2);
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(cart)); }catch(e){} }
 
