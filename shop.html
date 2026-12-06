@@ -462,13 +462,16 @@ function orderText(){
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScDqEgJR93nqV7XjhAwQBcb8vOpA29uySrIMTvjxLX8UmYbiw/viewform';
 const E_DETAILS='entry.1290970232';   /* Item Name / Card Details */
 const E_NOTES='entry.550403';         /* Additional notes / budget */
+const E_CAT='entry.138116476';        /* Category */
 const EMAIL='ourinon00@gmail.com';
 
 $('#btnForm').addEventListener('click',()=>{
   const t=orderText();
   const details=t.form;
   const notes=`Subtotal ${money(t.sub)} + shipping ${money(t.s)} (${t.dest}, K-Packet) = TOTAL ${money(t.tot)}. Please send a PayPal G&S invoice.`;
-  const url=FORM+'?usp=pp_url&'+E_DETAILS+'='+encodeURIComponent(details)+'&'+E_NOTES+'='+encodeURIComponent(notes);
+  const kinds=cartList().map(x=>x.c.kind);
+  const cat=kinds.every(k=>k==='rift')?'Riftbound (League of Legends)':(kinds.every(k=>k==='poke')?'Pokémon TCG (Korean)':'Other Korean TCG / Collectibles');
+  const url=FORM+'?usp=pp_url&'+E_DETAILS+'='+encodeURIComponent(details)+'&'+E_NOTES+'='+encodeURIComponent(notes)+'&'+E_CAT+'='+encodeURIComponent(cat);
   window.open(url,'_blank','noopener');
 });
 
