@@ -524,7 +524,7 @@ $('#btnForm').addEventListener('click',()=>{
 $('#btnMail').addEventListener('click',()=>{
   const t=orderText();
   const body=t.form+`\n\nShip to (name / address / postal code):\n\nPreferred shipping: K-Packet (standard tracked)${''}\n\nAdditional notes:\n`;
-  const href='mailto:'+EMAIL+'?subject='+encodeURIComponent('K-Card Proxy order — '+t.n+' cards ('+money(t.tot)+' incl. shipping)')+'&body='+encodeURIComponent(body);
+  const href='mailto:'+EMAIL+'?subject='+encodeURIComponent('K-Card Proxy order — '+t.n+' card'+(t.n===1?'':'s')+' ('+money(t.tot)+' incl. shipping'+(t.d?' + duty':'')+')')+'&body='+encodeURIComponent(body);
   window.location.href=href;
 });
 
