@@ -185,6 +185,78 @@
     .toplink.hide-sm{display:none}
     .bar{height:58px}
   }
+
+  /* ---------- trust banner ---------- */
+  .trust{margin:4px 0 14px;border:1px solid var(--line2);border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(230,196,129,.06),rgba(17,21,31,.55));padding:12px 14px}
+  .trow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+  .tb{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--txt2);white-space:nowrap}
+  .tb i{font-style:normal;color:var(--gold);font-size:14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px;margin-top:10px}
+  .st{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:9px 11px}
+  .st>b{flex:0 0 20px;height:20px;border-radius:999px;background:rgba(230,196,129,.14);border:1px solid #57401a;
+    color:var(--gold);font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+  .st span{display:block;font-size:12.5px;font-weight:700;color:var(--txt);line-height:1.35}
+  .st i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+
+  /* ---------- meta decks ---------- */
+  .metadecks{margin:0 0 18px;border:1px solid var(--line2);border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(106,168,255,.07),rgba(17,21,31,.55));padding:13px 14px 12px}
+  .mhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .mhead h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .mhead h2 span{color:var(--mut);font-weight:600;font-size:12.5px}
+  .macts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mchk{font-size:12px;color:var(--mut);font-weight:600;display:inline-flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+  .mbtn{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:10px;
+    padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .mbtn:hover{border-color:var(--gold2)}
+  .mbtn.on{border-color:var(--gold2);background:rgba(230,196,129,.10);color:var(--gold)}
+  .mdecks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:10px;
+    overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .mdeck{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .mtag{font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#a8c8ff}
+  .mdate{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .mname{font-size:14.5px;font-weight:800;line-height:1.25}
+  .mname small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px}
+  .mstats{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+  .mstats b{font-size:17px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .mstock{color:var(--ok);font-weight:700}
+  .mbtns{display:flex;gap:7px;margin-top:auto;padding-top:5px}
+  .mbtns .mbtn{flex:1;text-align:center}
+  .mbtn.primary{background:linear-gradient(180deg,#f0d49b,#d9b872);color:#221a08;border-color:#b8913f}
+  .mbtn.primary:hover{background:linear-gradient(180deg,#f7e0b2,#e3c384)}
+  .mlist{font-size:11.5px;color:var(--txt2);border-top:1px dashed var(--line);padding-top:7px;max-height:270px;overflow:auto}
+  .mlist h4{margin:7px 0 3px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .mlist .c{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
+  .mlist .c span:last-child{color:var(--dim);font-variant-numeric:tabular-nums}
+  .mmiss{color:#ffb3a0 !important}
+  .msrc{font-size:10.5px;color:var(--dim);margin-top:6px}
+  .msrc a{color:var(--dim);text-decoration:underline}
+  .mimport{display:none;margin:0 0 11px}
+  .mimport.on{display:block}
+  .mimport textarea{width:100%;min-height:96px;background:#0b0e16;border:1px solid var(--line);border-radius:10px;
+    color:var(--txt);padding:9px 10px;font-size:12.5px;line-height:1.55;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+  .mimport .mrow{display:flex;gap:10px;align-items:center;margin-top:7px;flex-wrap:wrap}
+  .mstat{font-size:11.5px;color:var(--mut);line-height:1.45}
+  .mlog{margin-top:6px;font-size:11.5px;color:#ffb3a0;line-height:1.55}
+  .mlog b{color:#ffd0c4}
+  .mnote{margin:9px 0 0;font-size:11px;color:var(--dim);line-height:1.45}
+  .savenote{margin-top:8px;padding:8px 10px;border:1px solid #2f6a57;border-radius:9px;background:rgba(23,63,49,.45);
+    color:#9fe8c6;font-size:11.5px;font-weight:600;line-height:1.45}
+  .savenote b{color:#d6ffee;font-variant-numeric:tabular-nums}
+  @media (max-width:640px){
+    .mdecks{grid-auto-columns:minmax(242px,84vw)}
+    .steps{grid-template-columns:1fr}
+    .tb{font-size:11.5px}
+  }
+  .frow{margin:6px 0 0}
+  .fadd{width:100%;border:1px dashed #4a3f6b;background:rgba(180,147,255,.08);color:#c9b3ff;
+    border-radius:9px;padding:5px 8px;font-weight:700;font-size:11.5px;cursor:pointer;letter-spacing:.02em}
+  .fadd:hover{background:rgba(180,147,255,.16);border-color:#6d5aa0;color:#e2d4ff}
+  .fadd:active{transform:scale(.98)}
+  .ci .fmark{color:#c9b3ff;font-weight:700}
 </style>
 </head>
 <body>
@@ -219,6 +291,43 @@
 </section>
 
 <main class="wrap">
+<section class="trust" aria-label="Buyer protection and how ordering works">
+  <div class="trow">
+    <span class="tb"><i>🛡</i> 100% Authentic Korean Print</span>
+    <span class="tb"><i>📸</i> Pre-Ship Real Photos Sent Before Payment</span>
+    <span class="tb"><i>💳</i> PayPal Goods &amp; Services Buyer Protection</span>
+    <span class="tb"><i>📦</i> Tracked K-Packet Worldwide</span>
+  </div>
+  <div class="steps">
+    <div class="st"><b>1</b><div><span>Build your cart</span><i>any card, any quantity — no limits</i></div></div>
+    <div class="st"><b>2</b><div><span>We confirm stock &amp; send real photos</span><i>reply within 24 h — nothing charged yet</i></div></div>
+    <div class="st"><b>3</b><div><span>Approve, then pay the PayPal G&amp;S invoice</span><i>tracked K-Packet / EMS from Seoul</i></div></div>
+  </div>
+</section>
+
+<section class="metadecks" id="metaWrap" aria-label="Meta decks">
+  <div class="mhead">
+    <h2>🏆 Meta Decks <span>— 1-click add to cart</span></h2>
+    <div class="macts">
+      <label class="mchk"><input type="checkbox" id="metaSide"> include sideboard</label>
+      <button class="mbtn" id="importToggle">📋 Import decklist</button>
+    </div>
+  </div>
+  <div class="mimport" id="mimport">
+    <textarea id="deckPaste" spellcheck="false" placeholder="Paste a decklist from riftdecks / riftwatch / Moxfield — one card per line:
+3x Time Warp
+2 Kai'Sa, Survivor
+1x OGN-299
+3 Traveling Merchant"></textarea>
+    <div class="mrow">
+      <button class="mbtn primary" id="parseBtn">Parse &amp; Add to Cart</button>
+      <span class="mstat" id="parseStat">Accepts “3x Name”, “3 Name”, “3x OGN-116”. Unknown cards are listed, never added.</span>
+    </div>
+    <div class="mlog" id="parseLog"></div>
+  </div>
+  <div class="mdecks" id="mdecks"></div>
+  <p class="mnote">Lists are transcribed from published tournament decklists (source linked on each deck) and matched to the Korean OGN printings sold here. Decks that use later-set cards are shown in their Origins form; a card we do not stock is marked and never added.</p>
+</section>
   <div class="toolbar">
     <div class="tabs" role="tablist" aria-label="Game">
       <button class="tab" role="tab" data-tab="rift" aria-selected="true">⚔ Riftbound OGN <span class="cnt" id="nRift"></span></button>
@@ -303,6 +412,7 @@
     <div class="tot"><span id="shipL">Shipping (1 card)</span><b id="shipV">$8.99</b></div>
     <div class="tot" id="dutyRow"><span id="dutyL">DDP duty + handling</span><b id="dutyV">$0.00</b></div>
     <div class="tot big"><span id="totL">Total (incl. duty)</span><b id="totV">$0.00</b></div>
+    <div class="savenote" id="saveBox" style="display:none"></div>
     <div class="dutynote" id="dutyNote">US orders: <b>+12.5% DDP duty + $1.04 handling</b> added to the total (non-US: duty-free at checkout)</div>
     <div class="order">
       <button class="obut primary" id="btnForm">📋 Order via Google Form</button>
@@ -349,6 +459,11 @@ let cart = {};
 try{ cart = JSON.parse(localStorage.getItem(LS)||'{}') || {}; }catch(e){ cart = {}; }
 let tab='rift', query='', sort='def', filter='all';
 const byKey={}; CAT.forEach(c=>byKey[c.key]=c);
+/* ===== foil variants (RIFT Common/Uncommon) ===== */
+const FOIL={"001": 0.99, "002": 0.99, "003": 0.99, "004": 0.99, "005": 0.99, "006": 0.99, "007": 0.99, "008": 0.99, "009": 2.39, "010": 0.99, "011": 0.99, "012": 5.89, "013": 0.99, "014": 0.99, "015": 1.29, "016": 1.49, "017": 1.49, "018": 1.29, "019": 1.49, "020": 1.49, "021": 1.49, "022": 0.99, "023": 1.49, "024": 2.09, "042": 0.99, "043": 5.29, "044": 0.99, "045": 8.29, "046": 2.19, "047": 0.99, "048": 0.99, "049": 0.99, "050": 0.99, "051": 0.99, "052": 0.99, "053": 0.99, "054": 0.99, "055": 0.99, "056": 1.49, "057": 1.49, "058": 2.89, "059": 1.29, "060": 3.09, "061": 1.29, "062": 1.49, "063": 1.29, "064": 1.49, "065": 1.29, "083": 0.99, "084": 0.99, "085": 0.99, "086": 0.99, "087": 2.39, "088": 0.99, "089": 0.99, "090": 0.99, "091": 0.99, "092": 0.99, "093": 0.99, "094": 0.99, "095": 0.99, "096": 0.99, "097": 1.49, "098": 1.29, "099": 1.29, "100": 1.29, "101": 1.29, "102": 1.49, "103": 0.99, "104": 2.99, "105": 3.29, "106": 1.49, "124": 0.99, "125": 0.99, "126": 0.99, "127": 0.99, "128": 0.99, "129": 0.99, "130": 0.99, "131": 0.99, "132": 0.99, "133": 0.99, "134": 2.39, "135": 0.99, "136": 0.99, "137": 0.99, "138": 2.39, "139": 1.29, "140": 1.29, "141": 1.29, "142": 1.29, "143": 1.29, "144": 1.49, "145": 2.59, "146": 1.49, "147": 1.29, "165": 0.99, "166": 0.99, "167": 0.99, "168": 0.99, "169": 2.39, "170": 0.99, "171": 0.99, "172": 0.99, "173": 7.69, "174": 0.99, "175": 0.99, "176": 0.99, "177": 0.99, "178": 0.99, "179": 3.29, "180": 1.49, "181": 3.29, "182": 1.49, "183": 8.29, "184": 1.29, "185": 1.49, "186": 2.19, "187": 1.29, "188": 1.29, "206": 0.99, "207": 0.99, "208": 0.99, "209": 1.99, "210": 0.99, "211": 0.99, "212": 0.99, "213": 4.59, "214": 0.99, "215": 0.99, "216": 0.99, "217": 0.99, "218": 0.99, "219": 0.99, "220": 1.49, "221": 3.49, "222": 1.49, "223": 1.29, "224": 7.09, "225": 1.29, "226": 1.49, "227": 1.29, "228": 1.29, "229": 1.49, "271": 0.99, "272": 0.99, "273": 0.99, "274": 0.99, "275": 1.49, "276": 1.49, "277": 1.49, "278": 1.49, "279": 1.49, "280": 6.39, "281": 1.49, "282": 1.49, "283": 1.49, "284": 1.49, "285": 1.49, "286": 1.49, "287": 1.49, "288": 1.49, "289": 1.49, "290": 1.49, "291": 1.49, "292": 1.49, "293": 1.49, "294": 1.49, "295": 1.49, "296": 1.49, "297": 1.49, "298": 1.99};
+Object.keys(FOIL).forEach(function(id){ var b=byKey['rift:'+id]; if(!b) return; var k='rift:'+id+':f';
+  byKey[k]={key:k,kind:'rift',grp:'rift',id:id,name:b.name+' [Foil]',num:b.num,sub:'Foil · '+b.sub,
+    tag:b.tag,tagCls:b.tagCls,price:FOIL[id],img:b.img,ban:b.ban,foil:true}; });
 Object.keys(cart).forEach(k=>{ if(!byKey[k]) delete cart[k]; });
 
 const $=s=>document.querySelector(s);
@@ -402,6 +517,7 @@ function visible(){
 }
 
 function render(){
+  if($('#metaWrap')) $('#metaWrap').style.display = tab==='rift' ? '' : 'none';
   const f=$('#filters');
   f.innerHTML=filtersFor().map(([v,l])=>`<button class="fchip" data-f="${v}" aria-pressed="${filter===v}">${l}</button>`).join('');
   const list=visible();
@@ -409,7 +525,7 @@ function render(){
   $('#grid').innerHTML=list.map(c=>`
     <article class="card" data-key="${c.key}">
       <div class="thumb">
-        ${c.img?`<img src="${c.img}" alt="${esc(c.name)}" loading="lazy">`:`<div class="ph">${esc(c.num.split('-').pop().replace('/298','').slice(0,3))}</div>`}
+        ${c.img?`<img src="${c.img}?v=2" alt="${esc(c.name)}" loading="lazy">`:`<div class="ph">${esc(c.num.split('-').pop().replace('/298','').slice(0,3))}</div>`}
         <span class="tag ${c.tagCls}">${esc(c.tag)}</span>
       </div>
       <div class="body">
@@ -419,7 +535,7 @@ function render(){
         <div class="row">
           <span class="price">${money(c.price)}</span>
           <button class="add" data-add="${c.key}">Add</button>
-        </div>
+        </div>${c.kind==='rift'&&FOIL[c.id]?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f">✦ Foil ${money(FOIL[c.id])}</button></div>`:''}
       </div>
     </article>`).join('');
   $('#none').style.display=list.length?'none':'block';
@@ -453,7 +569,7 @@ function paintCart(){
   }else{
     $('#items').innerHTML=l.map(({c,q})=>`
       <div class="ci" data-k="${c.key}">
-        ${c.img?`<img src="${c.img}" alt="">`:'<img alt="">'}
+        ${c.img?`<img src="${c.img}?v=2" alt="">`:'<img alt="">'}
         <div>
           <div class="nm">${esc(c.name)}</div>
           <div class="mt">${esc(c.num)} · ${money(c.price)} ea</div>
@@ -479,6 +595,7 @@ function paintCart(){
     ? 'US orders: <b>+12.5% DDP duty + $1.04 handling</b> included in the total above (non-US: duty-free at checkout)'
     : 'Non-US (EU/JP/etc.): <b>duty-free at checkout</b> — no duty added (US orders: +12.5% DDP duty + $1.04 handling)';
   ['#btnForm','#btnMail','#btnDM'].forEach(id=>{ $(id).disabled=!l.length; });
+  paintSave();
   save();
 }
 function add(k,q){
@@ -546,6 +663,8 @@ function fallbackCopy(txt){
 
 /* ===== ui events ===== */
 $('#grid').addEventListener('click',e=>{
+  const f=e.target.closest('[data-addfoil]');
+  if(f){ add(f.getAttribute('data-addfoil'),1); return; }
   const b=e.target.closest('[data-add]');
   if(b){ add(b.getAttribute('data-add'),1); }
 });
@@ -581,6 +700,186 @@ function toast(m){
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') openCart(false); });
 
+
+/* ===== meta decks · decklist import · EN savings ===== */
+const LEGEND_IDS = {'247':1,'249':1,'251':1,'253':1,'255':1,'257':1,'259':1,'261':1,'263':1,'265':1,'267':1,'269':1};
+const DECKS = [{"id": "kaisa", "name": "Kai'Sa — Daughter of the Void", "tag": "Korea Major · 3rd / 518", "event": "Riftbound Korea Major (Origins) — Main Event, Asmodee Korea OP", "date": "2026-12-05", "pilot": "문학충#KR1", "style": "Fury + Mind · spell tempo", "src": "https://riftdecks.com/riftbound-metagame/deck-kai-sa-daughter-of-the-void-374707", "main": [["247", 1], ["039", 2], ["010", 3], ["013", 3], ["103", 3], ["012", 3], ["027", 3], ["116", 3], ["004", 2], ["009", 3], ["104", 2], ["095", 3], ["029", 3], ["093", 2], ["024", 2], ["105", 1], ["248", 1], ["122", 1], ["290", 1], ["295", 1], ["296", 1], ["007", 7], ["089", 5]], "side": [["004", 1], ["104", 1], ["093", 1], ["087", 3], ["039", 1], ["026", 1], ["088", 1], ["122", 1]], "miss": []}, {"id": "teemo", "name": "Teemo — Swift Scout", "tag": "Korea Major · 12th / 518", "event": "Riftbound Korea Major (Origins) — Main Event, Asmodee Korea OP", "date": "2026-12-05", "pilot": "으앙 조아요#Yoon", "style": "Mind + Chaos · Hidden tempo", "src": "https://riftdecks.com/riftbound-metagame/deck-teemo-swift-scout-374718", "main": [["263", 1], ["197", 2], ["103", 3], ["199", 2], ["185", 3], ["087", 3], ["167", 3], ["106", 2], ["116", 2], ["109", 2], ["169", 1], ["183", 3], ["095", 3], ["168", 3], ["264", 1], ["094", 2], ["083", 3], ["105", 2], ["278", 1], ["280", 1], ["294", 1], ["166", 6], ["089", 6]], "side": [["169", 2], ["108", 1], ["172", 2], ["094", 1], ["105", 1], ["088", 1], ["192", 2]], "miss": []}, {"id": "ahri", "name": "Ahri — Nine-Tailed Fox", "tag": "Korea Major · 44th / 518", "event": "Riftbound Korea Major (Origins) — Main Event, Asmodee Korea OP", "date": "2026-12-05", "pilot": "빨리죽기장인임#KR1", "style": "Calm + Mind · defensive tempo", "src": "https://riftdecks.com/riftbound-metagame/deck-ahri-nine-tailed-fox-374750", "main": [["255", 1], ["119", 1], ["044", 3], ["103", 3], ["052", 3], ["087", 2], ["054", 2], ["106", 2], ["075", 3], ["116", 3], ["043", 2], ["045", 3], ["046", 3], ["104", 1], ["095", 3], ["058", 3], ["050", 1], ["122", 2], ["288", 1], ["292", 1], ["295", 1], ["042", 6], ["089", 6]], "side": [["104", 1], ["050", 1], ["093", 1], ["087", 1], ["054", 1], ["064", 1], ["066", 1], ["067", 1], ["105", 1], ["123", 1]], "miss": []}, {"id": "sett", "name": "Sett — The Boss", "tag": "CCS $10,000 · 1st", "event": "CCS Riftbound $10,000 Tournament", "date": "2025-11-23", "pilot": "Collin Kaiser", "style": "Body + Order · buff midrange", "src": "https://riftwatch.gg/decks/ccs-riftbound-10-000-tournament-2025-11-23-1/", "main": [["269", 1], ["240", 3], ["139", 3], ["210", 1], ["136", 3], ["132", 3], ["232", 3], ["141", 2], ["155", 2], ["151", 2], ["156", 2], ["270", 3], ["128", 3], ["213", 2], ["207", 3], ["154", 2], ["124", 3], ["280", 1], ["282", 1], ["292", 1], ["126", 6], ["214", 6]], "side": [["156", 1], ["145", 2], ["224", 2], ["221", 1], ["164", 2]], "miss": []}, {"id": "viktor", "name": "Viktor — Herald of the Arcane", "tag": "Houston RQ · best Viktor", "event": "Houston Regional Qualifier", "date": "2025-12-05", "pilot": "Gambit01", "style": "Mind + Order · go-wide control", "src": "https://riftwatch.gg/decks/houston-rq-best-53/", "main": [["265", 1], ["246", 1], ["210", 3], ["103", 1], ["211", 3], ["087", 1], ["222", 3], ["106", 3], ["239", 3], ["092", 3], ["116", 3], ["095", 3], ["209", 3], ["213", 3], ["207", 3], ["105", 3], ["284", 1], ["294", 1], ["295", 1], ["089", 7], ["214", 5]], "side": [["224", 2], ["093", 1], ["208", 2], ["221", 2], ["233", 1]], "miss": [["Vanguard Attendant", "OGS-016/024", 1]]}, {"id": "yasuo", "name": "Yasuo — Unforgiven", "tag": "Houston RQ · best Yasuo", "event": "Houston Regional Qualifier", "date": "2025-12-05", "pilot": "Ghael Winds", "style": "Calm + Chaos · movement tempo", "src": "https://riftwatch.gg/decks/houston-rq-best-50/", "main": [["259", 1], ["076", 1], ["044", 2], ["052", 3], ["199", 2], ["185", 3], ["055", 3], ["192", 3], ["195", 2], ["043", 1], ["045", 2], ["046", 3], ["169", 2], ["183", 3], ["058", 3], ["168", 2], ["172", 1], ["060", 1], ["182", 2], ["077", 1], ["289", 1], ["297", 1], ["298", 1], ["042", 6], ["166", 6]], "side": [["045", 1], ["169", 1], ["060", 1], ["172", 2], ["173", 1], ["199", 1], ["077", 1]], "miss": []}];
+const STOCK = {"247": 15, "039": 4, "010": 115, "013": 72, "103": 66, "012": 120, "027": 21, "116": 14, "004": 115, "009": 92, "104": 61, "095": 108, "029": 20, "093": 115, "024": 71, "105": 85, "248": 3, "122": 3, "290": 115, "295": 115, "296": 115, "007": 65, "089": 65, "087": 100, "026": 24, "088": 115, "263": 15, "197": 20, "199": 5, "185": 115, "167": 115, "106": 115, "109": 13, "169": 95, "183": 73, "168": 115, "264": 4, "094": 115, "083": 115, "278": 115, "280": 115, "294": 115, "166": 65, "108": 11, "172": 115, "192": 4, "255": 15, "119": 5, "044": 115, "052": 120, "054": 115, "075": 15, "043": 115, "045": 112, "046": 110, "058": 74, "050": 115, "288": 115, "292": 115, "042": 65, "064": 79, "066": 9, "067": 12, "123": 7, "269": 15, "240": 6, "139": 115, "210": 116, "136": 115, "132": 115, "232": 11, "141": 115, "155": 22, "151": 6, "156": 13, "270": 11, "128": 115, "213": 101, "207": 115, "154": 21, "124": 115, "282": 115, "126": 65, "214": 65, "145": 64, "224": 77, "221": 74, "164": 4, "265": 15, "246": 3, "211": 115, "222": 115, "239": 7, "092": 115, "209": 115, "284": 115, "208": 115, "233": 9, "259": 15, "076": 18, "055": 115, "195": 29, "060": 115, "182": 115, "077": 22, "289": 115, "297": 115, "298": 115, "173": 109};
+/* verified EN market (TCGplayer, foil) — see work/rift/english-price-compare-2026-12-07.md */
+const EN = {"299": 190.64, "309": 85.49, "306": 67.67, "039a": 59.85, "122": 62.85, "305": 44.69, "123": 26.24, "116": 16.68, "081": 16.49, "204": 12.52, "270": 13.14, "039": 51.19, "029": 12.91, "248": 4.62, "245": 10.51, "161": 11.79};
+
+function deckRows(d, side){
+  return side ? d.main.concat(d.side) : d.main;
+}
+function deckSum(d, side){
+  let n=0, val=0, stk=0;
+  deckRows(d, side).forEach(function(r){
+    var c = byKey['rift:'+r[0]]; if(!c) return;
+    n += r[1]; val += r[1]*c.price;
+    var s = STOCK[r[0]]; if(s===undefined) s = r[1];
+    stk += Math.min(s, r[1]);
+  });
+  return {n:n, val:val, stk:stk};
+}
+function deckListHTML(d){
+  var groups = [
+    ['Main deck', d.main],
+    ['Sideboard', d.side]
+  ];
+  var html = '';
+  groups.forEach(function(g){
+    if(!g[1].length) return;
+    html += '<h4>'+g[0]+' ('+g[1].reduce(function(s,r){return s+r[1];},0)+')</h4>';
+    g[1].forEach(function(r){
+      var c = byKey['rift:'+r[0]]; if(!c) return;
+      html += '<div class="c"><span>'+r[1]+'× '+esc(c.name)+(LEGEND_IDS[r[0]]?' <span style="color:var(--gold)">· legend</span>':'')+'</span><span>'+money(r[1]*c.price)+'</span></div>';
+    });
+  });
+  if(d.miss && d.miss.length){
+    html += '<h4>Not in our catalogue</h4>';
+    d.miss.forEach(function(m){
+      html += '<div class="c mmiss"><span>'+m[2]+'× '+esc(m[0])+' ('+esc(m[1])+')</span><span>—</span></div>';
+    });
+  }
+  html += '<div class="msrc">Source: <a href="'+d.src+'" target="_blank" rel="noopener">'+esc(d.event)+'</a> · '+esc(d.pilot)+'</div>';
+  return html;
+}
+function paintMeta(){
+  var side = $('#metaSide').checked;
+  $('#mdecks').innerHTML = DECKS.map(function(d){
+    var t = deckSum(d, side);
+    var missN = (d.miss||[]).reduce(function(s,m){return s+m[2];},0);
+    var note = d.style + (missN ? ' · '+missN+' card not stocked' : '');
+    return '<article class="mdeck">'
+      + '<div class="mstats" style="justify-content:space-between"><span class="mtag">'+esc(d.tag)+'</span><span class="mdate">'+esc(d.date)+'</span></div>'
+      + '<div class="mname">'+esc(d.name)+'<small>'+esc(note)+'</small></div>'
+      + '<div class="mstats"><b>'+money(t.val)+'</b><span>'+t.n+' cards'+(side?' incl. sideboard':'')+'</span></div>'
+      + '<div class="mstats"><span class="mstock">'+t.stk+'/'+t.n+' in stock</span><span>· '+esc(d.pilot)+'</span></div>'
+      + '<div class="mbtns"><button class="mbtn" data-view="'+d.id+'">View decklist</button>'
+      + '<button class="mbtn primary" data-adddeck="'+d.id+'">+ Add full deck</button></div>'
+      + '<div class="mlist" id="ml-'+d.id+'" style="display:none">'+deckListHTML(d)+'</div>'
+      + '</article>';
+  }).join('');
+}
+function addDeck(id){
+  var d = DECKS.filter(function(x){return x.id===id;})[0]; if(!d) return;
+  var side = $('#metaSide').checked;
+  var n=0, val=0;
+  deckRows(d, side).forEach(function(r){
+    var c = byKey['rift:'+r[0]]; if(!c) return;
+    cart[c.key] = Math.min(99, (cart[c.key]||0) + r[1]);
+    n += r[1]; val += r[1]*c.price;
+  });
+  paintCart();
+  toast('Added '+n+' cards ('+money(val)+') to cart');
+  var b = document.querySelector('[data-adddeck="'+id+'"]');
+  if(b){ var old = b.textContent; b.textContent = '✓ Added '+n+' cards'; setTimeout(function(){ b.textContent = old; }, 2400); }
+}
+
+/* ---------- decklist import ---------- */
+function normName(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+var BASE_CARDS = RIFT.filter(function(c){ return /^\d{3}$/.test(c.id); })
+  .map(function(c){ return {c:c, nn:normName(c.en)}; });
+function resolveLine(raw){
+  var line = String(raw).replace(/^[\s•\-*>\t]+/,'').replace(/\s+$/,'');
+  if(!line || line.charAt(0)==='#' || line.slice(0,2)==='//') return null;
+  if(/^(deck ?list|main ?deck|side ?board|side\b|legend|champion|unit|spell|gear|battlefield|rune|total|commander|creature)/i.test(line) && !/^\d/.test(line))
+    return {header:true};
+  var q = null, rest = line, m = line.match(/^(\d{1,2})\s*[x×]?\s+(.+)$/);
+  if(m){ q = parseInt(m[1],10); rest = m[2]; }
+  else {
+    var m2 = line.match(/^(.+?)\s*[x×]\s*(\d{1,2})$/);
+    if(m2){ rest = m2[1]; q = parseInt(m2[2],10); }
+  }
+  if(q===null || !(q>0)) q = 1;
+  var idm = rest.match(/\b(?:OGN|OGS)[-\s]?(\d{3})([as])?\b/i);
+  if(idm){
+    var cid = idm[1] + (idm[2]||'');
+    if(byKey['rift:'+cid]) return {c:byKey['rift:'+cid], q:q};
+  }
+  var name = rest.replace(/\([^)]*\)/g,'').replace(/\s*[·|].*$/,'').replace(/\bSIDE\s*:/ig,'').replace(/\s+/g,' ').trim();
+  var nn = normName(name);
+  if(!nn) return null;
+  var cands = BASE_CARDS.filter(function(x){ return x.nn===nn; });
+  if(!cands.length && nn.length>=4) cands = BASE_CARDS.filter(function(x){ return x.nn.indexOf(nn)>=0 || nn.indexOf(x.nn)>=0; });
+  if(cands.length){
+    cands.sort(function(a,b){
+      var da = Math.abs(a.nn.length-nn.length), db = Math.abs(b.nn.length-nn.length);
+      return (da-db) || (a.c.price-b.c.price) || a.c.id.localeCompare(b.c.id);
+    });
+    return {c:cands[0].c, q:q};
+  }
+  return {skip:line};
+}
+function parseDeck(){
+  var txt = $('#deckPaste').value || '';
+  var agg = {}, skips = [], added=0, val=0, lines=0;
+  txt.split(/\r?\n/).forEach(function(raw){
+    var r = resolveLine(raw); if(!r) return;
+    if(r.header) return;
+    if(r.skip){ skips.push(r.skip); return; }
+    lines++;
+    agg[r.c.id] = (agg[r.c.id]||0) + r.q;
+  });
+  Object.keys(agg).forEach(function(cid){
+    var c = byKey['rift:'+cid]; var q = agg[cid];
+    cart[c.key] = Math.min(99, (cart[c.key]||0) + q);
+    added += q; val += q*c.price;
+  });
+  paintCart();
+  var msg = added
+    ? 'Added <b>'+added+' cards</b> ('+money(val)+') from '+lines+' line'+(lines===1?'':'s')+'.'
+    : 'Nothing matched — check the spelling or paste one card per line.';
+  if(skips.length){
+    msg += ' '+skips.length+' line'+(skips.length===1?'':'s')+' skipped: ';
+    msg += skips.slice(0,8).map(function(s){ return '"'+s.replace(/</g,'&lt;')+'"'; }).join(', ');
+    if(skips.length>8) msg += ' +'+(skips.length-8)+' more';
+    msg += ' — not in our catalogue.';
+  }
+  $('#parseLog').innerHTML = msg;
+  $('#parseStat').textContent = 'Matched '+Object.keys(agg).length+' different cards.';
+  if(added) toast('Added '+added+' cards ('+money(val)+') to cart');
+}
+
+/* ---------- EN savings ---------- */
+function paintSave(){
+  var box = $('#saveBox'); if(!box) return;
+  var l = cartList(), n=0, en=0, kr=0;
+  l.forEach(function(x){
+    var e = EN[x.c.id]; if(e===undefined || e===null) return;
+    n += x.q; en += e*x.q; kr += x.c.price*x.q;
+  });
+  if(!n){ box.style.display='none'; return; }
+  box.style.display='block';
+  var d = Math.round((en-kr)*100)/100;
+  if(d>0){
+    box.innerHTML = 'You save <b>~'+money(d)+'</b> vs English TCGplayer on '+n+' price-checked card'+(n===1?'':'s')
+      + ' <span style="color:#7fcfae">(EN '+money(en)+' → ours '+money(kr)+')</span>';
+  }else{
+    box.innerHTML = 'EN TCGplayer '+money(en)+' vs ours '+money(kr)+' on '+n+' price-checked card'+(n===1?'':'s')
+      + ' <span style="color:#7fcfae">(no saving on these — we only quote the cards we verified)</span>';
+  }
+}
+
+$('#metaSide').addEventListener('change', paintMeta);
+$('#importToggle').addEventListener('click', function(){
+  var p = $('#mimport'); p.classList.toggle('on');
+  this.classList.toggle('on', p.classList.contains('on'));
+  if(p.classList.contains('on')) $('#deckPaste').focus();
+});
+$('#parseBtn').addEventListener('click', parseDeck);
+$('#mdecks').addEventListener('click', function(e){
+  var v = e.target.closest('[data-view]'), a = e.target.closest('[data-adddeck]');
+  if(a){ addDeck(a.getAttribute('data-adddeck')); return; }
+  if(v){
+    var box = document.getElementById('ml-'+v.getAttribute('data-view'));
+    var on = box.style.display === 'none';
+    box.style.display = on ? 'block' : 'none';
+    v.textContent = on ? 'Hide decklist' : 'View decklist';
+  }
+});
+
+paintMeta();
 render(); paintCart();
 $('#nRift').textContent=CAT.filter(c=>c.kind==='rift').length;
 $('#nPoke').textContent=CAT.filter(c=>c.kind==='poke').length;
