@@ -887,7 +887,7 @@ function paintMeta(){
       + '<div class="mstats"><b>'+(af?'<span class="f">✦</span>':'')+money(t.val)+'</b><span>'+t.n+' cards'+(side?' incl. sideboard':'')+(af&&t.fq?' · '+t.fq+' foil':'')+'</span></div>'
       + '<div class="mstats"><span class="mstock">'+t.stk+'/'+t.n+' in stock</span><span>· '+esc(d.pilot)+'</span></div>'
       + '<div class="mbtns"><button class="mbtn" data-view="'+d.id+'">View decklist</button>'
-      + '<button class="mbtn primary" data-adddeck="'+d.id+'">'+(af?'✦ Add full foil deck':'+ Add full deck')+'</button></div>'
+      + '<button class="mbtn primary" data-adddeck="'+d.id+'">'+(af?'✦ Add foil deck':'+ Add full deck')+'</button></div>'
       + '<div class="mlist" id="ml-'+d.id+'" style="display:none">'+deckListHTML(d, af)+'</div>'
       + '</article>';
   }).join('');
