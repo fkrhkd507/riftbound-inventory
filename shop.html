@@ -390,7 +390,6 @@
     </div>
     <div class="spacer"></div>
     <button class="langbtn" id="langBtn" type="button" title="Switch language">🇰🇷 한국어</button>
-    <a class="toplink hide-sm" href="https://x.com/KCardProxy" target="_blank" rel="noopener">X / DM</a>
     <a class="toplink hide-sm" href="mailto:ourinon00@gmail.com">Email</a>
     <button class="cartbtn" id="cartOpen">🛒 Cart <span class="n" id="cartN">0</span></button>
   </div>
@@ -399,7 +398,7 @@
 <section class="hero">
   <div class="wrap">
     <h1>Authentic <em>Korean</em> TCG singles,<br>shipped worldwide from Seoul.</h1>
-    <p><b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form, email or X DM — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.</p>
+    <p><b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form or email — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.</p>
     <div class="chips">
       <span class="chip"><b>NM</b> condition</span>
       <span class="chip"><b>PayPal G&amp;S</b> buyer protection</span>
@@ -492,7 +491,7 @@
       <h3>How ordering works</h3>
       <ul>
         <li>Add every card you want to the cart — the full catalogue is online and quantity is not limited.</li>
-        <li>Send the order by <b>Google Form</b>, <b>email</b>, or <b>X DM</b> (<a href="https://x.com/KCardProxy" target="_blank" rel="noopener">@KCardProxy</a>).</li>
+        <li>Send the order by <b>Google Form</b> or <b>email</b>.</li>
         <li>We confirm availability and reply within 24 hours with a PayPal G&amp;S invoice including exact shipping.</li>
         <li>Nothing is charged until you approve the invoice.</li>
       </ul>
@@ -511,7 +510,7 @@
 
 <footer>
   <div class="wrap">
-    <span>K-Card Proxy · Seoul, South Korea · <a href="mailto:ourinon00@gmail.com">ourinon00@gmail.com</a> · <a href="https://x.com/KCardProxy" target="_blank" rel="noopener">@KCardProxy</a></span>
+    <span>K-Card Proxy · Seoul, South Korea · <a href="mailto:ourinon00@gmail.com">ourinon00@gmail.com</a></span>
     <span>Prices update with the Korean market; final total is confirmed by invoice.</span>
   </div>
 </footer>
@@ -541,7 +540,6 @@
       <button class="obut kakao" id="btnKakao" style="display:none">💬 카카오톡 오픈채팅으로 주문하기</button>
       <button class="obut primary" id="btnForm">📋 Order via Google Form</button>
       <button class="obut ghost" id="btnMail">✉️ Order via Email</button>
-      <button class="obut ghost" id="btnDM">𝕏 Order via X DM</button>
     </div>
     <div class="fine">PayPal G&amp;S invoice sent after we confirm stock. The cart total already includes US DDP duty (+12.5% + $1.04 handling) and K-Packet shipping — exact shipping for EMS/DHL is quoted in the invoice, and you approve before paying.</div>
   </div>
@@ -789,7 +787,7 @@ function paintCart(){
     : (us
       ? 'US orders: <b>+12.5% DDP duty + $1.04 handling</b> included in the total above (non-US: duty-free at checkout)'
       : 'Non-US (EU/JP/etc.): <b>duty-free at checkout</b> — no duty added (US orders: +12.5% DDP duty + $1.04 handling)');
-  ['#btnKakao','#btnForm','#btnMail','#btnDM'].forEach(id=>{ if($(id)) $(id).disabled=!l.length; });
+  ['#btnKakao','#btnForm','#btnMail'].forEach(id=>{ if($(id)) $(id).disabled=!l.length; });
   paintSave();
   save();
 }
@@ -872,15 +870,6 @@ $('#btnMail').addEventListener('click',()=>{
     : 'K-Card Proxy order — '+t.n+' card'+(t.n===1?'':'s')+' ('+money(t.tot)+' incl. shipping'+(t.d?' + duty':'')+')';
   const href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   window.location.href=href;
-});
-
-$('#btnDM').addEventListener('click',()=>{
-  const t=orderText();
-  const body=t.form+(lang==='ko'?'\n\n재고 확인 및 결제 안내 부탁드립니다.':'\n\nPlease reply with availability + PayPal G&S invoice.');
-  const done=()=>{ const w=window.open('https://x.com/KCardProxy','_blank','noopener'); if(!w) location.href='https://x.com/KCardProxy'; toast(lang==='ko'?'주문 내역이 복사되었습니다 — @KCardProxy DM에 붙여넣어 주세요':'Order copied — paste it in the DM to @KCardProxy'); };
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(body).then(done).catch(()=>{ fallbackCopy(body); done(); });
-  }else{ fallbackCopy(body); done(); }
 });
 function fallbackCopy(txt){
   const ta=document.createElement('textarea');
@@ -1171,7 +1160,7 @@ function applyLang(){
     : 'Authentic <em>Korean</em> TCG singles,<br>shipped worldwide from Seoul.';
   if($('.hero p')) $('.hero p').innerHTML = ko
     ? '<b>리프트바운드 오리진(OGN) 전 354종</b>을 보유 재고 그대로 판매합니다. 품절 카드는 자동 비활성화되며, 장바구니에 담아 <b>카카오톡 오픈채팅</b> 또는 <b>구글 폼</b>으로 바로 주문할 수 있습니다.'
-    : '<b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form, email or X DM — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.';
+    : '<b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form or email — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.';
   if($('.chips')) $('.chips').innerHTML = ko
     ? '<span class="chip"><b>NM급</b> 한글판 정품</span><span class="chip"><b>거품 없는</b> 직거래가</span><span class="chip"><b>반값택배</b> 2,000원</span><span class="chip"><b>일반택배</b> 4,000원</span><span class="chip"><b>오픈채팅 · 구글폼</b> 주문</span>'
     : '<span class="chip"><b>NM</b> condition</span><span class="chip"><b>PayPal G&amp;S</b> buyer protection</span><span class="chip"><b>K-Packet</b> tracked · US $8.99</span><span class="chip"><b>+$0.25</b> per extra card</span><span class="chip"><b>EMS / DHL</b> on request</span><span class="chip" style="border-color:#57401a;color:#ffe9bd"><b>US orders</b> +12.5% duty + $1.04 handling</span>';
@@ -1223,7 +1212,6 @@ function applyLang(){
   if($('#btnKakao')) $('#btnKakao').style.display = ko ? '' : 'none';
   if($('#btnForm')) $('#btnForm').textContent = ko ? '📋 구글 폼으로 주문하기' : '📋 Order via Google Form';
   if($('#btnMail')) $('#btnMail').textContent = ko ? '✉️ 이메일로 주문하기' : '✉️ Order via Email';
-  if($('#btnDM')) $('#btnDM').textContent = ko ? '𝕏 X DM으로 주문하기' : '𝕏 Order via X DM';
   if($('.fine')) $('.fine').textContent = ko
     ? '카카오톡 오픈채팅 버튼을 누르면 주문 내역이 자동 복사되며 거래방으로 이동합니다. 재고 확인 및 실물 사진 전달 후 입금 안내를 드립니다.'
     : 'PayPal G&S invoice sent after we confirm stock. The cart total already includes US DDP duty (+12.5% + $1.04 handling) and K-Packet shipping — exact shipping for EMS/DHL is quoted in the invoice, and you approve before paying.';
