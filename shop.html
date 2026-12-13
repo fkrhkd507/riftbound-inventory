@@ -638,7 +638,7 @@ const tTag=t=>lang==='ko'?(RAR_KO[t]||t):t;
 function stockLabel(st){
   if(st===null||st===undefined) return lang==='ko'?{cls:'ok',txt:'보유중',avail:true}:{cls:'ok',txt:'In stock',avail:true};
   if(st<=0) return lang==='ko'?{cls:'out',txt:'품절',avail:false}:{cls:'out',txt:'Sold out',avail:false};
-  if(st>=10) return lang==='ko'?{cls:'ok',txt:'재고 많음',avail:true}:{cls:'ok',txt:'In stock',avail:true};
+  if(st>=10) return {cls:'ok',txt:'',avail:true};
   return lang==='ko'?{cls:'low',txt:'재고 '+st+'장',avail:true}:{cls:'low',txt:st+' left',avail:true};
 }
 
@@ -711,12 +711,12 @@ function render(){
       </div>
       <div class="body">
         <div class="name">${esc(cName(c))}</div>
-        <div class="sub"><span class="num">${esc(c.num)}</span><span class="stk ${sb.cls}">${sb.txt}</span></div>
+        <div class="sub"><span class="num">${esc(c.num)}</span>${sb.txt?`<span class="stk ${sb.cls}">${sb.txt}</span>`:''}</div>
         <div class="sub">${esc(cSub(c)||'')}</div>
         <div class="row">
           <span class="price">${money(cPrice(c))}</span>
           <button class="add" data-add="${c.key}"${sb.avail?'':' disabled'}>${sb.avail?(lang==='ko'?'담기':'Add'):(lang==='ko'?'품절':'Sold out')}</button>
-        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(fObj.stock>=10?(lang==='ko'?' · 재고 많음':''):(lang==='ko'?' · '+fObj.stock+'장':' · '+fObj.stock)):(lang==='ko'?' · 품절':' · Sold out')}</button></div>`:''}
+        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(fObj.stock>=10?'':(lang==='ko'?' · '+fObj.stock+'장':' · '+fObj.stock)):(lang==='ko'?' · 품절':' · Sold out')}</button></div>`:''}
       </div>
     </article>`;
   }).join('');
@@ -1173,7 +1173,7 @@ function applyLang(){
     ? '<b>리프트바운드 오리진(OGN) 전 354종</b>을 보유 재고 그대로 판매합니다. 품절 카드는 자동 비활성화되며, 장바구니에 담아 <b>카카오톡 오픈채팅</b> 또는 <b>구글 폼</b>으로 바로 주문할 수 있습니다.'
     : '<b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form, email or X DM — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.';
   if($('.chips')) $('.chips').innerHTML = ko
-    ? '<span class="chip"><b>NM급</b> 한글판 정품</span><span class="chip"><b>거품 없는</b> 직거래가</span><span class="chip"><b>반값택배</b> 2,000원</span><span class="chip"><b>일반택배</b> 4,000원</span><span class="chip"><b>10장+</b> 재고 많음</span><span class="chip"><b>오픈채팅 · 구글폼</b> 주문</span>'
+    ? '<span class="chip"><b>NM급</b> 한글판 정품</span><span class="chip"><b>거품 없는</b> 직거래가</span><span class="chip"><b>반값택배</b> 2,000원</span><span class="chip"><b>일반택배</b> 4,000원</span><span class="chip"><b>오픈채팅 · 구글폼</b> 주문</span>'
     : '<span class="chip"><b>NM</b> condition</span><span class="chip"><b>PayPal G&amp;S</b> buyer protection</span><span class="chip"><b>K-Packet</b> tracked · US $8.99</span><span class="chip"><b>+$0.25</b> per extra card</span><span class="chip"><b>EMS / DHL</b> on request</span><span class="chip" style="border-color:#57401a;color:#ffe9bd"><b>US orders</b> +12.5% duty + $1.04 handling</span>';
   if($('.trow')) $('.trow').innerHTML = ko
     ? '<span class="tb"><i>🛡</i> 100% 한글판 정품</span><span class="tb"><i>📸</i> 발송 전 실물 사진 확인</span><span class="tb"><i>💰</i> 합리적인 직거래 가격</span><span class="tb"><i>📦</i> GS25·CU 반택 2,000원 / 일택 4,000원</span>'
