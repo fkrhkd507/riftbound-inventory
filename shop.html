@@ -572,7 +572,7 @@ function item(s){
     kind:s.src||'rift', grp:s.grp||'rift',
     id:s.id, name:s.name, ko:s.ko||s.name, num:s.num, sub:s.sub, subKo:s.subKo||s.sub,
     tag:s.tag, tagCls:s.tagCls||'',
-    price:s.price, priceKr:s.priceKr, stock:s.stock, img:s.img, ban:!!s.ban
+    price:s.price, priceKr:s.priceKr, stock:s.stock, img:s.img, ban:false
   };
 }
 const CAT = []
@@ -711,7 +711,7 @@ function render(){
       </div>
       <div class="body">
         <div class="name">${esc(cName(c))}</div>
-        <div class="sub"><span class="num">${esc(c.num)}</span>${c.ban?`<span class="ban">${lang==='ko'?'금지':'BANNED'}</span>`:''}<span class="stk ${sb.cls}">${sb.txt}</span></div>
+        <div class="sub"><span class="num">${esc(c.num)}</span><span class="stk ${sb.cls}">${sb.txt}</span></div>
         <div class="sub">${esc(cSub(c)||'')}</div>
         <div class="row">
           <span class="price">${money(cPrice(c))}</span>
