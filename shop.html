@@ -587,14 +587,23 @@ function rank(c){
 /* ===== state ===== */
 const LS='kcard_cart_v1';
 const LS_LANG='kcard_lang_v1';
+const LS_LANG_MANUAL='kcard_lang_manual_v1';
 let cart = {};
 try{ cart = JSON.parse(localStorage.getItem(LS)||'{}') || {}; }catch(e){ cart = {}; }
 let lang = 'en';
+let hasExplicitLang = false;
 try{
   const ql = new URLSearchParams(location.search).get('lang');
-  if(ql==='ko'||ql==='en') lang = ql;
-  else if(location.hash==='#ko') lang = 'ko';
-  else { const sv = localStorage.getItem(LS_LANG); if(sv==='ko'||sv==='en') lang = sv; }
+  if(ql==='ko'||ql==='en'){ lang = ql; hasExplicitLang = true; }
+  else if(location.hash==='#ko'||location.hash==='#en'){ lang = location.hash.slice(1); hasExplicitLang = true; }
+  else if(localStorage.getItem(LS_LANG_MANUAL)==='1'){
+    const sv = localStorage.getItem(LS_LANG);
+    if(sv==='ko'||sv==='en'){ lang = sv; hasExplicitLang = true; }
+  } else {
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+    const nl = (navigator.language||'').toLowerCase();
+    if(tz==='Asia/Seoul' || nl.startsWith('ko')) lang = 'ko';
+  }
 }catch(e){}
 let tab='rift', query='', sort='def', filter='all';
 const byKey={}; CAT.forEach(c=>byKey[c.key]=c);
@@ -1217,9 +1226,17 @@ function applyLang(){
 }
 $('#langBtn').addEventListener('click', ()=>{
   lang = (lang==='ko') ? 'en' : 'ko';
-  try{ localStorage.setItem(LS_LANG, lang); }catch(e){}
+  hasExplicitLang = true;
+  try{ localStorage.setItem(LS_LANG, lang); localStorage.setItem(LS_LANG_MANUAL, '1'); }catch(e){}
   applyLang();
 });
+if(!hasExplicitLang){
+  fetch('https://api.country.is/', {cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    if(hasExplicitLang || !d || !d.country) return;
+    const next = (d.country==='KR') ? 'ko' : 'en';
+    if(next !== lang){ lang = next; applyLang(); }
+  }).catch(()=>{});
+}
 
 applyLang();
 $('#nRift').textContent=CAT.filter(c=>c.kind==='rift').length;
