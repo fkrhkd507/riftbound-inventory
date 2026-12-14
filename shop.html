@@ -711,21 +711,13 @@ function visible(){
   return list;
 }
 
-function render(){
-  if($('#metaWrap')) $('#metaWrap').style.display = tab==='rift' ? '' : 'none';
-  const f=$('#filters');
-  f.innerHTML=filtersFor().map(([v,l])=>`<button class="fchip" data-f="${v}" aria-pressed="${filter===v}">${l}</button>`).join('');
-  const list=visible();
-  $('#count').textContent = lang==='ko'
-    ? list.length+'종 표시 중'+(list.length!==CAT.length?' · 전체 '+CAT.length+'종':'')
-    : list.length+' card'+(list.length===1?'':'s')+(list.length!==CAT.length?' · '+CAT.length+' total' : '');
-  $('#grid').innerHTML=list.map(c=>{
-    const sb = stockLabelLive(c);
-    const fObj = c.kind==='rift'&&FOIL[c.id] ? byKey['rift:'+c.id+':f'] : null;
-    const fSb = fObj ? stockLabelLive(fObj) : null;
-    const allOut = ((c.stock||0)<=0) && (!fObj || (fObj.stock||0)<=0);
-    const outTxt = sb.filled ? (lang==='ko'?'담김':'In cart') : (lang==='ko'?'품절':'Sold out');
-    return `
+function cardArticleHTML(c){
+  const sb = stockLabelLive(c);
+  const fObj = c.kind==='rift'&&FOIL[c.id] ? byKey['rift:'+c.id+':f'] : null;
+  const fSb = fObj ? stockLabelLive(fObj) : null;
+  const allOut = ((c.stock||0)<=0) && (!fObj || (fObj.stock||0)<=0);
+  const outTxt = sb.filled ? (lang==='ko'?'담김':'In cart') : (lang==='ko'?'품절':'Sold out');
+  return `
     <article class="card${allOut?' soldout':''}" data-key="${c.key}">
       <div class="thumb">
         ${c.img?`<img src="${c.img}?v=2" alt="${esc(cName(c))}" loading="lazy">`:`<div class="ph">${esc(c.num.split('-').pop().replace('/298','').slice(0,3))}</div>`}
@@ -741,7 +733,41 @@ function render(){
         </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(remainingOf(fObj)>=10?'':(lang==='ko'?' · '+remainingOf(fObj)+'장':' · '+remainingOf(fObj))):(fSb.filled?(lang==='ko'?' · 담김':' · in cart'):(lang==='ko'?' · 품절':' · Sold out'))}</button></div>`:''}
       </div>
     </article>`;
-  }).join('');
+}
+/* 장바구니가 바뀌면 그 카드 타일만 다시 그린다 (남은 재고·담기 버튼 즉시 반영) */
+function baseKeyOf(k){ return /:f$/.test(k) ? k.slice(0,-2) : k; }
+function refreshTile(k){
+  const bk = baseKeyOf(k);
+  const c = byKey[bk]; if(!c) return;
+  const art = document.querySelector('#grid article.card[data-key="'+bk+'"]');
+  if(!art) return;
+  const box = document.createElement('div');
+  box.innerHTML = cardArticleHTML(c);
+  const next = box.firstElementChild;
+  if(next) art.replaceWith(next);
+}
+/* 메타 덱 카드의 '보유 x/y장'도 같이 맞춘다 */
+function paintDeckStock(){
+  if(!$('#mdecks')) return;
+  const side = $('#metaSide') && $('#metaSide').checked, af = metaFoil();
+  DECKS.forEach(function(d){
+    const btn = document.querySelector('[data-adddeck="'+d.id+'"]');
+    if(!btn) return;
+    const art = btn.closest('.mdeck'); if(!art) return;
+    const el = art.querySelector('.mstock'); if(!el) return;
+    const t = deckSum(d, side, af);
+    el.textContent = lang==='ko' ? '보유 '+t.stk+'/'+t.n+'장' : t.stk+'/'+t.n+' in stock';
+  });
+}
+function render(){
+  if($('#metaWrap')) $('#metaWrap').style.display = tab==='rift' ? '' : 'none';
+  const f=$('#filters');
+  f.innerHTML=filtersFor().map(([v,l])=>`<button class="fchip" data-f="${v}" aria-pressed="${filter===v}">${l}</button>`).join('');
+  const list=visible();
+  $('#count').textContent = lang==='ko'
+    ? list.length+'종 표시 중'+(list.length!==CAT.length?' · 전체 '+CAT.length+'종':'')
+    : list.length+' card'+(list.length===1?'':'s')+(list.length!==CAT.length?' · '+CAT.length+' total' : '');
+  $('#grid').innerHTML=list.map(c=>cardArticleHTML(c)).join('');
   $('#none').style.display=list.length?'none':'block';
   $('#none').innerHTML = lang==='ko'
     ? '검색 결과가 없습니다. 카드 번호(예: <b>029</b>)나 한글명으로 검색해 보세요.'
@@ -836,6 +862,7 @@ function add(k,q){
     toast(lang==='ko'?cName(c)+' 담기 완료':c.name+' added to cart');
   }
   paintCart();
+  refreshTile(k); paintDeckStock();
 }
 
 /* ===== order text ===== */
@@ -939,9 +966,9 @@ function openCart(on){ $('#drawer').classList.toggle('on',on); $('#ov').classLis
 
 $('#items').addEventListener('click',e=>{
   const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]'), rm=e.target.closest('[data-rm]');
-  if(inc){ const k=inc.getAttribute('data-inc'); const c=byKey[k]; const cap=(c&&c.stock!==null&&c.stock!==undefined)?c.stock:99; if((cart[k]||0)>=cap){ toast(lang==='ko'?'최대 보유 수량('+cap+'장)입니다':'Max stock ('+cap+') reached'); return; } cart[k]=(cart[k]||0)+1; paintCart(); }
-  if(dec){ const k=dec.getAttribute('data-dec'); cart[k]=(cart[k]||0)-1; if(cart[k]<=0) delete cart[k]; paintCart(); }
-  if(rm){ delete cart[rm.getAttribute('data-rm')]; paintCart(); }
+  if(inc){ const k=inc.getAttribute('data-inc'); const c=byKey[k]; const cap=(c&&c.stock!==null&&c.stock!==undefined)?c.stock:99; if((cart[k]||0)>=cap){ toast(lang==='ko'?'최대 보유 수량('+cap+'장)입니다':'Max stock ('+cap+') reached'); return; } cart[k]=(cart[k]||0)+1; paintCart(); refreshTile(k); paintDeckStock(); }
+  if(dec){ const k=dec.getAttribute('data-dec'); cart[k]=(cart[k]||0)-1; if(cart[k]<=0) delete cart[k]; paintCart(); refreshTile(k); paintDeckStock(); }
+  if(rm){ const k=rm.getAttribute('data-rm'); delete cart[k]; paintCart(); refreshTile(k); paintDeckStock(); }
 });
 
 let toastT=null;
@@ -1052,6 +1079,7 @@ function addDeck(id){
     n += addQ; val += addQ*unitPrice(r[0], af); if(f) fq += addQ;
   });
   paintCart();
+  render(); paintDeckStock();
   toast('Added '+n+' cards'+(fq?' ('+fq+' foil)':'')+' ('+money(val)+') to cart');
   var b = document.querySelector('[data-adddeck="'+id+'"]');
   if(b){ var old = b.textContent; b.textContent = '✓ Added '+n+' cards'; setTimeout(function(){ b.textContent = old; }, 2400); }
@@ -1116,6 +1144,7 @@ function parseDeck(){
     added += addQ; val += addQ*unitPrice(cid, af); if(f) fq += addQ;
   });
   paintCart();
+  render(); paintDeckStock();
   var msg = added
     ? 'Added <b>'+added+' cards</b> ('+money(val)+')'+(fq?' — <b>'+fq+' as ✦ foil</b>':'')+' from '+lines+' line'+(lines===1?'':'s')+'.'
     : 'Nothing matched — check the spelling or paste one card per line.';
@@ -1349,6 +1378,8 @@ function loadLiveStock(){
     .catch(function(){ stockStamp('', false); });
 }
 loadLiveStock();
+/* 5분마다 서버 재고를 다시 읽어 장시간 열어 둔 화면도 맞춘다 */
+setInterval(loadLiveStock, 5*60*1000);
 </script>
 </body>
 </html>
