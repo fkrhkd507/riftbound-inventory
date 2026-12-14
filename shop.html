@@ -19,6 +19,9 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  /* iOS Safari: 담기·수량 ±·탭 전환을 빠르게 연속 탭할 때 더블탭 확대로 화면이 확대되지 않게 */
+  html,body{touch-action:manipulation}
+  a,button,input,select,textarea,label,summary,[role="button"],[role="tab"],[role="option"]{touch-action:manipulation}
   body{
     background:
       radial-gradient(1100px 560px at 10% -10%, rgba(230,196,129,.12), transparent 60%),
@@ -662,6 +665,17 @@ function stockLabelLive(c){
   if(inCart) return {cls:'ok',txt:ko?'남은 재고 '+rem+'장':rem+' left',avail:true};
   return {cls:'ok',txt:'',avail:true};
 }
+/* 포일 버튼 옆에 남은 수량을 함께 보여 준다 — 담는 순간 줄어드는 게 보이도록 */
+function foilCountTxt(c){
+  const ko = lang==='ko';
+  const rem = remainingOf(c);
+  if(rem===null) return '';
+  if((c.stock||0)<=0) return ko?' · 품절':' · sold out';
+  if(rem<=0) return ko?' · 담김':' · in cart';
+  const inCart = (cart[c.key]||0) > 0;
+  if(inCart || rem<10) return ko?(' · '+rem+'장'):(' · '+rem+' left');
+  return '';
+}
 
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(cart)); }catch(e){} }
 
@@ -730,7 +744,7 @@ function cardArticleHTML(c){
         <div class="row">
           <span class="price">${money(cPrice(c))}</span>
           <button class="add" data-add="${c.key}"${sb.avail?'':' disabled'}>${sb.avail?(lang==='ko'?'담기':'Add'):outTxt}</button>
-        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(remainingOf(fObj)>=10?'':(lang==='ko'?' · '+remainingOf(fObj)+'장':' · '+remainingOf(fObj))):(fSb.filled?(lang==='ko'?' · 담김':' · in cart'):(lang==='ko'?' · 품절':' · Sold out'))}</button></div>`:''}
+        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${foilCountTxt(fObj)}</button></div>`:''}
       </div>
     </article>`;
 }
