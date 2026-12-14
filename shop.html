@@ -86,6 +86,8 @@
   .fchip:hover{color:var(--txt)}
   .fchip[aria-pressed="true"]{border-color:var(--gold2);background:rgba(230,196,129,.10);color:var(--gold)}
   .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px;color:var(--mut);font-size:13px}
+  #stockStamp{font-size:11.5px;color:var(--dim);white-space:nowrap}
+  #stockStamp.live{color:#7ef5c0}
 
   /* ---------- grid ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
@@ -145,9 +147,13 @@
   .ci img{width:52px;height:72px;object-fit:cover;border-radius:6px;background:#0b0e16}
   .ci .nm{font-size:13px;font-weight:700;line-height:1.3}
   .ci .mt{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .ci .rem{color:#9fb0cc;font-weight:700}
+  .ci .rem.zero{color:#ff9ba4}
+  .ci .rem.low{color:#ffe29a}
   .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .qty button{width:26px;height:26px;border:0;background:var(--panel2);color:var(--txt);font-size:14px;cursor:pointer;line-height:1}
   .qty button:hover{background:#222b3e}
+  .qty button:disabled{opacity:.4;cursor:not-allowed}
   .qty span{min-width:26px;text-align:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
   .ci .lp{font-weight:800;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
   .ci .rm{border:0;background:transparent;color:var(--dim);font-size:11.5px;cursor:pointer;padding:2px 0;text-decoration:underline}
@@ -470,6 +476,7 @@
   <div class="filters" id="filters"></div>
   <div class="meta">
     <span id="count"></span>
+    <span id="stockStamp"></span>
     <span>Prices in USD · shipping + duty added in cart · US orders +12.5% DDP duty + $1.04 handling</span>
   </div>
   <div class="grid" id="grid"></div>
@@ -639,6 +646,22 @@ function stockLabel(st){
   if(st>=10) return {cls:'ok',txt:'',avail:true};
   return lang==='ko'?{cls:'low',txt:'재고 '+st+'장',avail:true}:{cls:'low',txt:st+' left',avail:true};
 }
+/* 화면상 남은 수량 = 보유 재고 − 지금 장바구니에 담아 둔 수량 (DB는 건드리지 않는다) */
+function remainingOf(c){
+  if(!c || c.stock===null || c.stock===undefined) return null;
+  return Math.max(0, (c.stock||0) - (cart[c.key]||0));
+}
+function stockLabelLive(c){
+  const ko = lang==='ko';
+  const rem = remainingOf(c);
+  if(rem===null) return {cls:'ok',txt:ko?'보유중':'In stock',avail:true};
+  const inCart = (cart[c.key]||0) > 0;
+  if((c.stock||0) <= 0) return {cls:'out',txt:ko?'품절':'Sold out',avail:false,empty:true};
+  if(rem <= 0) return {cls:'out',txt:ko?'장바구니에 전부 담김':'All in cart',avail:false,filled:true};
+  if(rem < 10) return {cls:'low',txt:ko?'남은 재고 '+rem+'장':rem+' left',avail:true};
+  if(inCart) return {cls:'ok',txt:ko?'남은 재고 '+rem+'장':rem+' left',avail:true};
+  return {cls:'ok',txt:'',avail:true};
+}
 
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(cart)); }catch(e){} }
 
@@ -697,10 +720,11 @@ function render(){
     ? list.length+'종 표시 중'+(list.length!==CAT.length?' · 전체 '+CAT.length+'종':'')
     : list.length+' card'+(list.length===1?'':'s')+(list.length!==CAT.length?' · '+CAT.length+' total' : '');
   $('#grid').innerHTML=list.map(c=>{
-    const sb = stockLabel(c.stock);
+    const sb = stockLabelLive(c);
     const fObj = c.kind==='rift'&&FOIL[c.id] ? byKey['rift:'+c.id+':f'] : null;
-    const fSb = fObj ? stockLabel(fObj.stock) : null;
-    const allOut = !sb.avail && (!fSb || !fSb.avail);
+    const fSb = fObj ? stockLabelLive(fObj) : null;
+    const allOut = ((c.stock||0)<=0) && (!fObj || (fObj.stock||0)<=0);
+    const outTxt = sb.filled ? (lang==='ko'?'담김':'In cart') : (lang==='ko'?'품절':'Sold out');
     return `
     <article class="card${allOut?' soldout':''}" data-key="${c.key}">
       <div class="thumb">
@@ -713,8 +737,8 @@ function render(){
         <div class="sub">${esc(cSub(c)||'')}</div>
         <div class="row">
           <span class="price">${money(cPrice(c))}</span>
-          <button class="add" data-add="${c.key}"${sb.avail?'':' disabled'}>${sb.avail?(lang==='ko'?'담기':'Add'):(lang==='ko'?'품절':'Sold out')}</button>
-        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(fObj.stock>=10?'':(lang==='ko'?' · '+fObj.stock+'장':' · '+fObj.stock)):(lang==='ko'?' · 품절':' · Sold out')}</button></div>`:''}
+          <button class="add" data-add="${c.key}"${sb.avail?'':' disabled'}>${sb.avail?(lang==='ko'?'담기':'Add'):outTxt}</button>
+        </div>${fObj?`<div class="frow"><button class="fadd" data-addfoil="rift:${c.id}:f"${fSb.avail?'':' disabled'}>✦ ${lang==='ko'?'포일':'Foil'} ${money(cPrice(fObj))}${fSb.avail?(remainingOf(fObj)>=10?'':(lang==='ko'?' · '+remainingOf(fObj)+'장':' · '+remainingOf(fObj))):(fSb.filled?(lang==='ko'?' · 담김':' · in cart'):(lang==='ko'?' · 품절':' · Sold out'))}</button></div>`:''}
       </div>
     </article>`;
   }).join('');
@@ -754,21 +778,27 @@ function paintCart(){
       ? '<div class="empty">장바구니가 비어 있습니다.<br>원하시는 카드를 담아 주세요.</div>'
       : '<div class="empty">Your cart is empty.<br>Add cards on the left — any quantity is fine.</div>';
   }else{
-    $('#items').innerHTML=l.map(({c,q})=>`
+    $('#items').innerHTML=l.map(({c,q})=>{
+      const rem = remainingOf(c);
+      const remCls = rem===null ? '' : (rem<=0 ? ' zero' : (rem<10 ? ' low' : ''));
+      const remTxt = rem===null ? ''
+        : (lang==='ko' ? ' · <span class="rem'+remCls+'">남은 재고 '+rem+'장</span>'
+                       : ' · <span class="rem'+remCls+'">'+rem+' left</span>');
+      return `
       <div class="ci" data-k="${c.key}">
         ${c.img?`<img src="${c.img}?v=2" alt="">`:'<img alt="">'}
         <div>
           <div class="nm">${esc(cName(c))}</div>
-          <div class="mt">${esc(c.num)} · ${money(cPrice(c))}${lang==='ko'?'':' ea'}</div>
+          <div class="mt">${esc(c.num)} · ${money(cPrice(c))}${lang==='ko'?'':' ea'}${remTxt}</div>
           <div class="qty" style="margin-top:6px">
-            <button data-dec="${c.key}" aria-label="Less">−</button><span>${q}</span><button data-inc="${c.key}" aria-label="More">+</button>
+            <button data-dec="${c.key}" aria-label="Less">−</button><span>${q}</span><button data-inc="${c.key}" aria-label="More"${(rem!==null&&rem<=0)?' disabled':''}>+</button>
           </div>
         </div>
         <div style="text-align:right">
           <div class="lp">${money(cPrice(c)*q)}</div>
           <button class="rm" data-rm="${c.key}">${lang==='ko'?'삭제':'remove'}</button>
         </div>
-      </div>`).join('');
+      </div>`;}).join('');
   }
   const {n,sub}=counts(), s=ship(), d=duty(), us=$('#dest').value==='us';
   $('#subL').textContent = lang==='ko' ? '상품 합계' : 'Subtotal';
@@ -793,16 +823,19 @@ function paintCart(){
 }
 function add(k,q){
   const c=byKey[k]; if(!c) return;
-  if(c.stock!==null && c.stock!==undefined){
-    if(c.stock<=0){ toast(lang==='ko'?cName(c)+'은(는) 품절입니다':c.name+' is sold out'); return; }
-    const cur=cart[k]||0, next=Math.min(c.stock, cur+q);
-    if(next===cur){ toast(lang==='ko'?cName(c)+' 최대 재고('+c.stock+'장)까지 담았습니다':'Max stock ('+c.stock+') reached'); return; }
-    cart[k]=next;
+  const rem = remainingOf(c);
+  if(rem!==null){
+    if((c.stock||0)<=0){ toast(lang==='ko'?cName(c)+'은(는) 품절입니다':c.name+' is sold out'); return; }
+    if(rem<=0){ toast(lang==='ko'?cName(c)+'은(는) 장바구니에 다 담았습니다 (남은 재고 0장)':c.name+' — every copy we have is already in your cart'); return; }
+    const addQ = Math.min(rem, q||1);
+    cart[k]=(cart[k]||0)+addQ;
+    if(addQ < (q||1)) toast(lang==='ko'?'남은 재고 '+rem+'장까지 담았습니다':'Only '+rem+' left — added all of them');
+    else toast(lang==='ko'?cName(c)+' 담기 완료':c.name+' added to cart');
   }else{
     cart[k]=Math.min(99,(cart[k]||0)+q);
+    toast(lang==='ko'?cName(c)+' 담기 완료':c.name+' added to cart');
   }
   paintCart();
-  toast(lang==='ko'?cName(c)+' 담기 완료':c.name+' added to cart');
 }
 
 /* ===== order text ===== */
@@ -906,7 +939,7 @@ function openCart(on){ $('#drawer').classList.toggle('on',on); $('#ov').classLis
 
 $('#items').addEventListener('click',e=>{
   const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]'), rm=e.target.closest('[data-rm]');
-  if(inc){ const k=inc.getAttribute('data-inc'); const c=byKey[k]; const mx=(c&&c.stock!==null&&c.stock!==undefined)?c.stock:99; if((cart[k]||0)>=mx){ toast(lang==='ko'?'최대 보유 수량('+mx+'장)입니다':'Max stock ('+mx+') reached'); return; } cart[k]=(cart[k]||0)+1; paintCart(); }
+  if(inc){ const k=inc.getAttribute('data-inc'); const c=byKey[k]; const cap=(c&&c.stock!==null&&c.stock!==undefined)?c.stock:99; if((cart[k]||0)>=cap){ toast(lang==='ko'?'최대 보유 수량('+cap+'장)입니다':'Max stock ('+cap+') reached'); return; } cart[k]=(cart[k]||0)+1; paintCart(); }
   if(dec){ const k=dec.getAttribute('data-dec'); cart[k]=(cart[k]||0)-1; if(cart[k]<=0) delete cart[k]; paintCart(); }
   if(rm){ delete cart[rm.getAttribute('data-rm')]; paintCart(); }
 });
@@ -1218,6 +1251,7 @@ function applyLang(){
   paintMeta();
   render();
   paintCart();
+  if(typeof paintStockStamp === 'function') paintStockStamp();
 }
 $('#langBtn').addEventListener('click', ()=>{
   lang = (lang==='ko') ? 'en' : 'ko';
@@ -1236,6 +1270,85 @@ if(!hasExplicitLang){
 applyLang();
 $('#nRift').textContent=CAT.filter(c=>c.kind==='rift').length;
 $('#nPoke').textContent=CAT.filter(c=>c.kind==='poke').length;
+
+/* ============================================================
+   실시간 재고 동기화 — Supabase DB → stock.json (읽기 전용)
+   - DB는 재고사이트(index.html)만 고친다. 이 페이지는 읽기만 하고,
+     장바구니에 담는 동안만 화면 숫자를 줄였다 늘렸다 한다.
+   - 표시 규칙(12-14 지시 유지): 커먼·언커먼은 일반·포일 모두 최대 15장
+     (그보다 적으면 실제 수량), 일반 룬 6종·토큰 4종 포일은 항상 품절.
+   ============================================================ */
+const RIFT_SUB = {}, RIFT_TAG = {};
+RIFT.forEach(function(c){ RIFT_SUB[c.id]=c.sub||''; RIFT_TAG[c.id]=c.tag; });
+const CU_CAP = 15;
+const NO_FOIL = {'271':1,'272':1,'273':1,'274':1};   /* 신병 정령·토큰 — 포일 자체가 없음 */
+function liveCell(id, q, f){
+  var tag = RIFT_TAG[id];
+  if(tag==='Common' || tag==='Uncommon'){
+    q = Math.min(q, CU_CAP);
+    f = Math.min(f, CU_CAP);
+    if(String(RIFT_SUB[id]||'').indexOf('Rune') > -1 || NO_FOIL[id]) f = 0;
+  }
+  return [q, f];
+}
+function stockStamp(msg, live, hhmm){
+  var el = $('#stockStamp'); if(!el) return;
+  el.textContent = msg || '';
+  el.className = live ? 'live' : '';
+  if(live && hhmm){ el.dataset.at = hhmm; } else { delete el.dataset.at; }
+}
+function paintStockStamp(){
+  var el = $('#stockStamp'); if(!el || !el.dataset.at) return;
+  var at = el.dataset.at;
+  el.textContent = lang==='ko' ? '재고 동기화 ' + at : 'Stock synced ' + at;
+}
+function applyLiveStock(data){
+  var cards = data && data.cards;
+  if(!cards) return false;
+  var changed = 0, known = 0;
+  Object.keys(cards).forEach(function(id){
+    var v = cards[id]; if(!v) return;
+    var q, f;
+    if(v.length !== undefined){ q = parseInt(v[0],10)||0; f = parseInt(v[1],10)||0; }
+    else { q = parseInt(v.q,10)||0; f = parseInt(v.f,10)||0; }
+    var cell = liveCell(id, q, f);
+    known++;
+    var cur = RIFT_STOCK[id];
+    if(!cur || cur[0]!==cell[0] || cur[1]!==cell[1]){ RIFT_STOCK[id] = cell; changed++; }
+  });
+  if(!known) return false;
+  if(changed){
+    CAT.forEach(function(c){ if(c.kind==='rift') c.stock = riftStockOf(c.id, !!c.foil); });
+    /* 보유가 줄어 장바구니가 넘치면 보유 수량까지 내린다 */
+    var trimmed = 0, removed = 0;
+    Object.keys(cart).forEach(function(k){
+      var c = byKey[k]; if(!c) return;
+      if(c.stock===null || c.stock===undefined) return;
+      if((c.stock||0) <= 0){ delete cart[k]; removed++; }
+      else if(cart[k] > c.stock){ cart[k] = c.stock; trimmed++; }
+    });
+    if(trimmed || removed){
+      toast(lang==='ko' ? '재고가 바뀌어 장바구니 수량을 맞췄어요' : 'Stock changed — your cart was adjusted');
+    }
+  }
+  paintMeta(); render(); paintCart();
+  return true;
+}
+function loadLiveStock(){
+  if(typeof fetch !== 'function') return;
+  fetch('stock.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(data){
+      var ok = applyLiveStock(data);
+      var at = data && data.updatedAt ? new Date(data.updatedAt) : null;
+      var hhmm = (at && !isNaN(at.getTime()))
+        ? at.toLocaleTimeString(lang==='ko'?'ko-KR':'en-US',{hour:'2-digit',minute:'2-digit',hour12:false})
+        : '';
+      if(ok) stockStamp(lang==='ko' ? '재고 동기화 ' + hhmm : 'Stock synced ' + hhmm, true, hhmm);
+    })
+    .catch(function(){ stockStamp('', false); });
+}
+loadLiveStock();
 </script>
 </body>
 </html>
