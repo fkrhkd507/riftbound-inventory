@@ -797,10 +797,12 @@ function counts(){
   const l=cartList();
   return {n:l.reduce((s,x)=>s+x.q,0), sub:l.reduce((s,x)=>s+x.q*cPrice(x.c),0)};
 }
+const KO_FREE_SHIP=30000;   /* 한국어 모드: 상품 합계 3만원 이상이면 반값택배·일반택배 모두 무료 */
+function koShipMethod(){ return $('#dest').value==='std' ? '일반택배' : '반값택배 GS25·CU'; }
 function ship(){
-  const {n}=counts();
+  const {n,sub}=counts();
   if(!n) return 0;
-  if(lang==='ko') return $('#dest').value==='std'?4000:2000;
+  if(lang==='ko') return sub>=KO_FREE_SHIP ? 0 : ($('#dest').value==='std'?4000:2000);
   const base=$('#dest').value==='us'?8.99:9.49;
   return base+0.25*(n-1);
 }
@@ -841,10 +843,11 @@ function paintCart(){
       </div>`;}).join('');
   }
   const {n,sub}=counts(), s=ship(), d=duty(), us=$('#dest').value==='us';
+  const koFree = lang==='ko' && n>0 && sub>=KO_FREE_SHIP;
   $('#subL').textContent = lang==='ko' ? '상품 합계' : 'Subtotal';
   $('#subV').textContent = money(sub);
   $('#shipL').textContent = lang==='ko'
-    ? ('배송비 ('+($('#dest').value==='std'?'일반택배':'반값택배')+')')
+    ? (koFree ? '배송비 (무료 · 3만원 이상)' : ('배송비 ('+($('#dest').value==='std'?'일반택배':'반값택배')+')'))
     : ('Shipping ('+n+' card'+(n===1?'':'s')+')');
   $('#shipV').textContent = money(s);
   if($('#dutyRow')) $('#dutyRow').style.display = lang==='ko' ? 'none' : '';
@@ -853,7 +856,7 @@ function paintCart(){
   $('#totL').textContent = lang==='ko' ? '총 결제 예정금액' : (us?'Total (incl. duty)':'Total');
   $('#totV').textContent = money(sub+s+d);
   $('#dutyNote').innerHTML = lang==='ko'
-    ? '국내 배송: <b>반값택배(GS25·CU) 2,000원 · 일반택배 4,000원</b>'
+    ? '국내 배송: <b>3만원 이상 구매 시 택배비 무료</b> · 반값택배(GS25·CU) 2,000원 · 일반택배 4,000원'
     : (us
       ? 'US orders: <b>+12.5% DDP duty + $1.04 handling</b> included in the total above (non-US: duty-free at checkout)'
       : 'Non-US (EU/JP/etc.): <b>duty-free at checkout</b> — no duty added (US orders: +12.5% DDP duty + $1.04 handling)');
@@ -884,11 +887,14 @@ function orderText(){
   const l=cartList(), {n,sub}=counts(), s=ship(), d=duty();
   const tot = lang==='ko' ? Math.round(sub+s) : Math.round((sub+s+d)*100)/100;
   if(lang==='ko'){
-    const shipName = $('#dest').value==='std' ? '일반택배 (4,000원)' : '반값택배 GS25·CU (2,000원)';
+    const freeKo = n>0 && sub>=KO_FREE_SHIP;
+    const shipName = freeKo ? ('3만원 이상 · '+koShipMethod())
+      : ($('#dest').value==='std' ? '일반택배 (4,000원)' : '반값택배 GS25·CU (2,000원)');
+    const shipTxt = freeKo ? '무료' : money(s);
     const lines=l.map(x=>`${x.q}장 × ${cName(x.c)} (${x.c.num}) — ${money(cPrice(x.c))} = ${money(x.q*cPrice(x.c))}`);
     return {
-      lines, n, sub, s, d:0, tot, dest:shipName, duty:'', dutyWhy:'',
-      form:`[국내 주문서 — K-Card Proxy]\n${lines.join('\n')}\n\n상품 합계: ${money(sub)}\n배송비: ${money(s)} (${shipName})\n총 합계: ${money(tot)}`,
+      lines, n, sub, s, d:0, tot, dest:shipName, shipTxt, duty:'', dutyWhy:'',
+      form:`[국내 주문서 — K-Card Proxy]\n${lines.join('\n')}\n\n상품 합계: ${money(sub)}\n배송비: ${shipTxt} (${shipName})\n총 합계: ${money(tot)}`,
       short:`${n}장 · 합계 ${money(tot)} (${shipName})`
     };
   }
@@ -925,7 +931,7 @@ $('#btnForm').addEventListener('click',()=>{
   const t=orderText();
   const details=t.form;
   const notes=lang==='ko'
-    ? `상품 합계 ${money(t.sub)} + 배송비 ${money(t.s)} (${t.dest}) = 총 ${money(t.tot)}. 재고 확인 후 계좌 안내 부탁드립니다.`
+    ? `상품 합계 ${money(t.sub)} + 배송비 ${t.shipTxt} (${t.dest}) = 총 ${money(t.tot)}. 재고 확인 후 계좌 안내 부탁드립니다.`
     : `Subtotal ${money(t.sub)} + shipping ${money(t.s)} (${t.dest}, K-Packet) + duty ${money(t.d)} (${t.dutyWhy}) = TOTAL ${money(t.tot)}. Please send a PayPal G&S invoice.`;
   const kinds=cartList().map(x=>x.c.kind);
   const cat=kinds.every(k=>k==='rift')?'Riftbound (League of Legends)':(kinds.every(k=>k==='poke')?'Pokémon TCG (Korean)':'Other Korean TCG / Collectibles');
@@ -1229,7 +1235,7 @@ function applyLang(){
   const ko = lang==='ko';
   if($('#langBtn')) $('#langBtn').textContent = ko ? '🇺🇸 EN' : '🇰🇷 한국어';
   if($('.dutybar .wrap')) $('.dutybar .wrap').innerHTML = ko
-    ? '국내 구매 안내: <b>반값택배 2,000원 / 일반택배 4,000원</b> · 보유 재고 실시간 반영 · 오픈채팅 바로 주문'
+    ? '국내 구매 안내: <b>3만원 이상 구매 시 택배비 무료</b> · 반값택배 2,000원 / 일반택배 4,000원 · 보유 재고 실시간 반영 · 오픈채팅 바로 주문'
     : 'US orders: <b>+12.5% DDP duty + $1.04 handling</b> added to your total (non-US: duty-free at checkout)';
   if($('.hero h1')) $('.hero h1').innerHTML = ko
     ? '리프트바운드 오리진(OGN)<br><em>한글판 싱글</em> 직거래'
@@ -1238,13 +1244,13 @@ function applyLang(){
     ? '<b>리프트바운드 오리진(OGN) 전 354종</b>을 보유 재고 그대로 판매합니다. 품절 카드는 자동 비활성화되며, 장바구니에 담아 <b>카카오톡 오픈채팅</b> 또는 <b>구글 폼</b>으로 바로 주문할 수 있습니다.'
     : '<b>Every Riftbound Origins (OGN) card — all 354 printings</b> — plus <b>224 Pokémon singles across 7 Korean sets</b> (30th Celebration M6a, MEGA Dream ex, Storm Emeralda, Abyss Eye, Nihil Zero, Inferno X, The Glory of Team Rocket). Korean-print, Near Mint, sleeved and top-loaded. Build a cart, then order by Google Form or email — we confirm stock and send a PayPal Goods &amp; Services invoice within 24 hours.';
   if($('.chips')) $('.chips').innerHTML = ko
-    ? '<span class="chip"><b>NM급</b> 한글판 정품</span><span class="chip"><b>거품 없는</b> 직거래가</span><span class="chip"><b>반값택배</b> 2,000원</span><span class="chip"><b>일반택배</b> 4,000원</span><span class="chip"><b>오픈채팅 · 구글폼</b> 주문</span>'
+    ? '<span class="chip"><b>NM급</b> 한글판 정품</span><span class="chip"><b>거품 없는</b> 직거래가</span><span class="chip"><b>3만원 이상</b> 택배비 무료</span><span class="chip"><b>반값택배</b> 2,000원</span><span class="chip"><b>일반택배</b> 4,000원</span><span class="chip"><b>오픈채팅 · 구글폼</b> 주문</span>'
     : '<span class="chip"><b>NM</b> condition</span><span class="chip"><b>PayPal G&amp;S</b> buyer protection</span><span class="chip"><b>K-Packet</b> tracked · US $8.99</span><span class="chip"><b>+$0.25</b> per extra card</span><span class="chip"><b>EMS / DHL</b> on request</span><span class="chip" style="border-color:#57401a;color:#ffe9bd"><b>US orders</b> +12.5% duty + $1.04 handling</span>';
   if($('.trow')) $('.trow').innerHTML = ko
-    ? '<span class="tb"><i>🛡</i> 100% 한글판 정품</span><span class="tb"><i>📸</i> 발송 전 실물 사진 확인</span><span class="tb"><i>💰</i> 합리적인 직거래 가격</span><span class="tb"><i>📦</i> GS25·CU 반택 2,000원 / 일택 4,000원</span>'
+    ? '<span class="tb"><i>🛡</i> 100% 한글판 정품</span><span class="tb"><i>📸</i> 발송 전 실물 사진 확인</span><span class="tb"><i>💰</i> 합리적인 직거래 가격</span><span class="tb"><i>📦</i> 3만원 이상 택배비 무료 · GS25·CU 반택 2,000원 / 일택 4,000원</span>'
     : '<span class="tb"><i>🛡</i> 100% Authentic Korean Print</span><span class="tb"><i>📸</i> Pre-Ship Real Photos Sent Before Payment</span><span class="tb"><i>💳</i> PayPal Goods &amp; Services Buyer Protection</span><span class="tb"><i>📦</i> Tracked K-Packet Worldwide</span>';
   if($('.steps')) $('.steps').innerHTML = ko
-    ? '<div class="st"><b>1</b><div><span>원하는 카드 담기</span><i>보유 재고 내 수량 자유 선택 (품절 제외)</i></div></div><div class="st"><b>2</b><div><span>오픈채팅 또는 구글폼 전송</span><i>주문 내역 자동 복사 · 재고 및 계좌 확인</i></div></div><div class="st"><b>3</b><div><span>실물 사진 확인 후 입금</span><i>반값택배 2,000원 / 일반택배 4,000원 발송</i></div></div>'
+    ? '<div class="st"><b>1</b><div><span>원하는 카드 담기</span><i>보유 재고 내 수량 자유 선택 (품절 제외)</i></div></div><div class="st"><b>2</b><div><span>오픈채팅 또는 구글폼 전송</span><i>주문 내역 자동 복사 · 재고 및 계좌 확인</i></div></div><div class="st"><b>3</b><div><span>실물 사진 확인 후 입금</span><i>3만원 이상 택배비 무료 · 반값택배 2,000원 / 일반택배 4,000원</i></div></div>'
     : '<div class="st"><b>1</b><div><span>Build your cart</span><i>any card, any quantity — no limits</i></div></div><div class="st"><b>2</b><div><span>We confirm stock &amp; send real photos</span><i>reply within 24 h — nothing charged yet</i></div></div><div class="st"><b>3</b><div><span>Approve, then pay the PayPal G&amp;S invoice</span><i>tracked K-Packet / EMS from Seoul</i></div></div>';
   if($('.mhead h2')) $('.mhead h2').innerHTML = ko
     ? '🏆 메타 덱 <span>— 원클릭 장바구니 담기</span> <b id="mcount" style="color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.04em"></b>'
@@ -1272,14 +1278,14 @@ function applyLang(){
   if(opts[3]) opts[3].textContent = ko ? '이름순' : 'Name: A → Z';
   const metaRight = document.querySelector('.meta span:last-child');
   if(metaRight) metaRight.textContent = ko
-    ? '원화(KRW) 기준 · 반택 2,000원 / 일택 4,000원'
+    ? '원화(KRW) 기준 · 3만원 이상 택배비 무료 · 반택 2,000원 / 일택 4,000원'
     : 'Prices in USD · shipping + duty added in cart · US orders +12.5% DDP duty + $1.04 handling';
   if($('#cartOpen')) $('#cartOpen').innerHTML = (ko ? '🛒 장바구니 ' : '🛒 Cart ') + '<span class="n" id="cartN">' + counts().n + '</span>';
   if($('.dhead h2')) $('.dhead h2').textContent = ko ? '장바구니' : 'Your cart';
   if($('.shiprow label')) $('.shiprow label').textContent = ko ? '배송 방식' : 'Ship to';
   const curDest = $('#dest').value;
   if(ko){
-    $('#dest').innerHTML = '<option value="half">반값택배 (GS25 · CU) — 2,000원</option><option value="std">일반택배 — 4,000원</option>';
+    $('#dest').innerHTML = '<option value="half">반값택배 (GS25 · CU) — 2,000원 (3만원 이상 무료)</option><option value="std">일반택배 — 4,000원 (3만원 이상 무료)</option>';
     if(curDest==='half'||curDest==='std') $('#dest').value = curDest;
   }else{
     $('#dest').innerHTML = '<option value="us">United States — +12.5% + $1.04 DDP duty</option><option value="intl">International (EU/JP/etc.) — $0 duty</option>';
